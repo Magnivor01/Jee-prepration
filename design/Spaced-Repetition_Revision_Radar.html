@@ -1,0 +1,600 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><title>JEE Autopilot</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"inverse-primary":"#c3c0ff","secondary-fixed":"#6ffbbe","tertiary":"#684000","background":"#f8f9ff","outline":"#777587","surface-dim":"#cbdbf5","error-container":"#ffdad6","secondary-fixed-dim":"#4edea3","on-background":"#0b1c30","on-primary-fixed":"#0f0069","inverse-on-surface":"#eaf1ff","on-error":"#ffffff","primary-fixed-dim":"#c3c0ff","surface-bright":"#f8f9ff","on-primary-fixed-variant":"#3323cc","secondary":"#006c49","surface-container-high":"#dce9ff","on-surface":"#0b1c30","error":"#ba1a1a","primary-fixed":"#e2dfff","on-secondary-container":"#00714d","on-tertiary-container":"#ffd4a4","outline-variant":"#c7c4d8","surface-container-low":"#eff4ff","on-surface-variant":"#464555","on-secondary-fixed":"#002113","surface-tint":"#4d44e3","surface-container-highest":"#d3e4fe","surface-container-lowest":"#ffffff","primary-container":"#4f46e5","tertiary-fixed":"#ffddb8","on-error-container":"#93000a","on-tertiary-fixed-variant":"#653e00","on-primary":"#ffffff","surface":"#f8f9ff","tertiary-container":"#885500","surface-container":"#e5eeff","on-primary-container":"#dad7ff","on-tertiary":"#ffffff","surface-variant":"#d3e4fe","tertiary-fixed-dim":"#ffb95f","on-secondary":"#ffffff","on-secondary-fixed-variant":"#005236","secondary-container":"#6cf8bb","on-tertiary-fixed":"#2a1700","inverse-surface":"#213145","primary":"#3525cd"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xs":"0.25rem","space-sm":"0.5rem","space-xl":"2rem","margin":"1.5rem","gutter":"1rem","space-md":"1rem","space-lg":"1.5rem"},"fontFamily":{"headline-sm":["Inter"],"headline-lg":["Inter"],"headline-md":["Inter"],"label-md":["Inter"],"body-md":["Inter"],"headline-lg-mobile":["Inter"],"mono-lg":["JetBrains Mono"],"body-sm":["Inter"],"mono-sm":["JetBrains Mono"],"mono-md":["JetBrains Mono"],"body-lg":["Inter"],"label-sm":["Inter"],"label-lg":["Inter"]},"fontSize":{"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-lg-mobile":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"700"}],"mono-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"mono-sm":["12px",{"lineHeight":"16px","fontWeight":"500"}],"mono-md":["14px",{"lineHeight":"20px","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"500"}]}}}};</script></head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">bolt</span></div><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface truncate">JEE Autopilot</span><span class="font-label-sm text-label-sm text-on-primary-fixed-variant bg-primary-fixed px-space-xs rounded-full w-fit uppercase">Exam Mode</span></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Toggle Dark All" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm shadow-sm active:scale-95 transition-all" id="theme-toggle-btn" type="button"><span class="material-symbols-outlined text-[16px]" id="theme-toggle-icon">dark_mode</span><span id="theme-toggle-label">Dark All</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full px-margin pt-16 pb-24 bg-surface flex-1"><div class="flex flex-col w-full gap-space-lg">
+<!-- Compact Header & Radar Pulse Banner -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-space-xs px-space-sm py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+          RADAR ACTIVE
+        </span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface truncate">Revision Radar</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Spaced-repetition &amp; mock mistake priority engine</p>
+</div>
+<!-- Lightweight Inline SVG Radar Graphic -->
+<div class="w-16 h-16 shrink-0 rounded-full bg-surface-container-low flex items-center justify-center relative overflow-hidden">
+<svg class="w-14 h-14 text-primary" fill="none" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<circle cx="32" cy="32" r="26" stroke="currentColor" stroke-opacity="0.15" stroke-width="1.5"></circle>
+<circle cx="32" cy="32" r="17" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"></circle>
+<circle cx="32" cy="32" r="8" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5"></circle>
+<path d="M32 32 L52 16" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="44" cy="22" fill="currentColor" r="3"></circle>
+<circle class="text-error" cx="20" cy="40" fill="currentColor" r="2.5"></circle>
+</svg>
+</div>
+</div>
+<!-- 1. Summary KPI Strip -->
+<div class="grid grid-cols-3 gap-space-sm">
+<div class="bg-error-container rounded-xl p-space-sm flex flex-col justify-between gap-space-xs shadow-sm">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-[18px] text-on-error-container">schedule</span>
+<span class="font-label-sm text-label-sm text-on-error-container uppercase">14+ Days</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-lg text-mono-lg text-on-error-container" id="kpi-overdue">3</span>
+<span class="font-label-sm text-label-sm text-on-error-container opacity-90 leading-tight">Mastered Due</span>
+</div>
+</div>
+<div class="bg-tertiary-fixed rounded-xl p-space-sm flex flex-col justify-between gap-space-xs shadow-sm">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-[18px] text-on-tertiary-fixed-variant">trending_up</span>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant uppercase">Boosted</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-lg text-mono-lg text-on-tertiary-fixed" id="kpi-boosted">3</span>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant leading-tight">Mock Mistakes</span>
+</div>
+</div>
+<div class="bg-secondary-container rounded-xl p-space-sm flex flex-col justify-between gap-space-xs shadow-sm">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-[18px] text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-sm text-label-sm text-on-secondary-container uppercase">Logged</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-lg text-mono-lg text-on-secondary-fixed" id="kpi-revisions">24</span>
+<span class="font-label-sm text-label-sm text-on-secondary-container leading-tight">Total Revisions</span>
+</div>
+</div>
+</div>
+<!-- 2. Overdue for Revision (14+ Days) Alert Section -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Overdue for Revision (14+ Days)</h2>
+</div>
+<span class="px-space-sm py-0.5 rounded-full bg-error-container text-on-error-container font-mono-sm text-mono-sm" id="overdue-badge">3 due</span>
+</div>
+<div class="flex flex-col gap-space-sm" id="overdue-list">
+          <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+            <div class="flex flex-col gap-space-xs min-w-0">
+              <div class="flex items-center gap-space-xs">
+                <span class="px-space-xs py-0.5 rounded-full bg-error-container text-on-error-container font-mono-sm text-mono-sm">19d ago</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Physics</span>
+              </div>
+              <span class="font-label-lg text-label-lg text-on-surface truncate">Rotational Motion</span>
+            </div>
+            <button type="button" data-revise="1" class="shrink-0 inline-flex items-center gap-space-xs px-space-sm py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md shadow-sm active:scale-95 transition-transform">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+              Mark Revised Today
+            </button>
+          </div>
+        
+          <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+            <div class="flex flex-col gap-space-xs min-w-0">
+              <div class="flex items-center gap-space-xs">
+                <span class="px-space-xs py-0.5 rounded-full bg-error-container text-on-error-container font-mono-sm text-mono-sm">16d ago</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Chemistry</span>
+              </div>
+              <span class="font-label-lg text-label-lg text-on-surface truncate">Chemical Bonding</span>
+            </div>
+            <button type="button" data-revise="2" class="shrink-0 inline-flex items-center gap-space-xs px-space-sm py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md shadow-sm active:scale-95 transition-transform">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+              Mark Revised Today
+            </button>
+          </div>
+        
+          <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+            <div class="flex flex-col gap-space-xs min-w-0">
+              <div class="flex items-center gap-space-xs">
+                <span class="px-space-xs py-0.5 rounded-full bg-error-container text-on-error-container font-mono-sm text-mono-sm">15d ago</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Maths</span>
+              </div>
+              <span class="font-label-lg text-label-lg text-on-surface truncate">Definite Integration</span>
+            </div>
+            <button type="button" data-revise="3" class="shrink-0 inline-flex items-center gap-space-xs px-space-sm py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md shadow-sm active:scale-95 transition-transform">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+              Mark Revised Today
+            </button>
+          </div>
+        </div>
+</section>
+<!-- 3. Mock Test Mistake Boosted Section -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-[20px] text-tertiary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Mock Test Mistake Boosted</h2>
+</div>
+<button class="shrink-0 inline-flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md shadow-sm active:scale-95 transition-transform" fdprocessedid="ix6fkl" id="toggle-log-mistake" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+        Log Mistake
+      </button>
+</div>
+<!-- Inline Quick-Log Mistake Drawer (Hidden by default) -->
+<form class="hidden bg-surface-container-lowest rounded-xl p-space-md shadow-md flex-col gap-space-sm" id="log-mistake-form">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Log Mock Test Mistake</span>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low" id="close-log-mistake" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="mistake-chapter">Chapter</label>
+<select class="w-full rounded-lg bg-surface-container-low px-space-sm py-2 font-body-md text-body-md text-on-surface focus:outline-none" id="mistake-chapter">
+<option value="Electrostatics">Electrostatics (Physics)</option>
+<option value="Rotational Motion">Rotational Motion (Physics)</option>
+<option value="Chemical Bonding">Chemical Bonding (Chemistry)</option>
+<option value="Thermodynamics">Thermodynamics (Chemistry)</option>
+<option value="Definite Integration">Definite Integration (Maths)</option>
+<option value="Vectors &amp; 3D">Vectors &amp; 3D (Maths)</option>
+</select>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="mistake-note">Mistake Note (e.g., Sign error in Gauss Law)</label>
+<input class="w-full rounded-lg bg-surface-container-low px-space-sm py-2 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none" id="mistake-note" placeholder="What went wrong?" required="" type="text">
+</div>
+<button class="w-full py-2 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg shadow-sm active:scale-95 transition-transform" type="submit">
+        Apply Priority Boost (+25)
+      </button>
+</form>
+<div class="flex flex-col gap-space-sm" id="boosted-list">
+          <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+            <div class="flex items-start justify-between gap-space-sm">
+              <div class="flex flex-col gap-space-xs min-w-0">
+                <div class="flex items-center gap-space-xs">
+                  <span class="px-space-xs py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-mono-sm text-mono-sm">+50 Boost</span>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">Physics</span>
+                </div>
+                <span class="font-label-lg text-label-lg text-on-surface truncate">Rotational Motion</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Moment of inertia axis shift</span>
+              </div>
+              <button type="button" data-resolve="1" class="shrink-0 inline-flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md active:scale-95 transition-transform">
+                <span class="material-symbols-outlined text-[16px] text-secondary">task_alt</span>
+                Resolve
+              </button>
+            </div>
+          </div>
+        
+          <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+            <div class="flex items-start justify-between gap-space-sm">
+              <div class="flex flex-col gap-space-xs min-w-0">
+                <div class="flex items-center gap-space-xs">
+                  <span class="px-space-xs py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-mono-sm text-mono-sm">+25 Boost</span>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">Maths</span>
+                </div>
+                <span class="font-label-lg text-label-lg text-on-surface truncate">Definite Integration</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">King's property limits error</span>
+              </div>
+              <button type="button" data-resolve="3" class="shrink-0 inline-flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md active:scale-95 transition-transform">
+                <span class="material-symbols-outlined text-[16px] text-secondary">task_alt</span>
+                Resolve
+              </button>
+            </div>
+          </div>
+        
+          <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+            <div class="flex items-start justify-between gap-space-sm">
+              <div class="flex flex-col gap-space-xs min-w-0">
+                <div class="flex items-center gap-space-xs">
+                  <span class="px-space-xs py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-mono-sm text-mono-sm">+25 Boost</span>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">Physics</span>
+                </div>
+                <span class="font-label-lg text-label-lg text-on-surface truncate">Electrostatics</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Gauss law symmetry sign</span>
+              </div>
+              <button type="button" data-resolve="4" class="shrink-0 inline-flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md active:scale-95 transition-transform">
+                <span class="material-symbols-outlined text-[16px] text-secondary">task_alt</span>
+                Resolve
+              </button>
+            </div>
+          </div>
+        </div>
+</section>
+<!-- 4. Full Revision Timeline List Sorted by Urgency -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Revision Timeline</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sorted by urgency</span>
+</div>
+<!-- Subject Filter Pills -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1">
+<button class="filter-pill px-space-md py-1.5 rounded-full bg-primary text-on-primary font-label-md text-label-md shrink-0 transition-colors" data-filter="All" fdprocessedid="7zmez" type="button">All</button>
+<button class="filter-pill px-space-md py-1.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md shrink-0 transition-colors" data-filter="Physics" fdprocessedid="gs3wuo" type="button">Physics</button>
+<button class="filter-pill px-space-md py-1.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md shrink-0 transition-colors" data-filter="Chemistry" fdprocessedid="n0cobk" type="button">Chemistry</button>
+<button class="filter-pill px-space-md py-1.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md shrink-0 transition-colors" data-filter="Maths" fdprocessedid="ot99hf" type="button">Maths</button>
+</div>
+<div class="flex flex-col gap-space-sm" id="timeline-list">
+          <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+            <div class="flex items-center gap-space-sm min-w-0">
+              <div class="w-11 h-11 rounded-lg bg-error-container text-on-error-container flex flex-col items-center justify-center shrink-0">
+                <span class="font-mono-md text-mono-md">94</span>
+                <span class="font-label-sm text-label-sm opacity-80">PRI</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label-lg text-label-lg text-on-surface truncate">Rotational Motion</span>
+                <div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+                  <span>Physics</span>
+                  <span>•</span>
+                  <span class="font-mono-sm text-mono-sm">19d ago</span>
+                  <span>•</span>
+                  <span class="font-mono-sm text-mono-sm">6.7%</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" data-revise="1" aria-label="Quick revise Rotational Motion" class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center shrink-0 active:scale-90 transition-transform">
+              <span class="material-symbols-outlined text-[20px]">replay</span>
+            </button>
+          </div>
+        
+          <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+            <div class="flex items-center gap-space-sm min-w-0">
+              <div class="w-11 h-11 rounded-lg bg-error-container text-on-error-container flex flex-col items-center justify-center shrink-0">
+                <span class="font-mono-md text-mono-md">88</span>
+                <span class="font-label-sm text-label-sm opacity-80">PRI</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label-lg text-label-lg text-on-surface truncate">Definite Integration</span>
+                <div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+                  <span>Maths</span>
+                  <span>•</span>
+                  <span class="font-mono-sm text-mono-sm">15d ago</span>
+                  <span>•</span>
+                  <span class="font-mono-sm text-mono-sm">6.2%</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" data-revise="3" aria-label="Quick revise Definite Integration" class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center shrink-0 active:scale-90 transition-transform">
+              <span class="material-symbols-outlined text-[20px]">replay</span>
+            </button>
+          </div>
+        
+          <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+            <div class="flex items-center gap-space-sm min-w-0">
+              <div class="w-11 h-11 rounded-lg bg-error-container text-on-error-container flex flex-col items-center justify-center shrink-0">
+                <span class="font-mono-md text-mono-md">86</span>
+                <span class="font-label-sm text-label-sm opacity-80">PRI</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label-lg text-label-lg text-on-surface truncate">Chemical Bonding</span>
+                <div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+                  <span>Chemistry</span>
+                  <span>•</span>
+                  <span class="font-mono-sm text-mono-sm">16d ago</span>
+                  <span>•</span>
+                  <span class="font-mono-sm text-mono-sm">5.8%</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" data-revise="2" aria-label="Quick revise Chemical Bonding" class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center shrink-0 active:scale-90 transition-transform">
+              <span class="material-symbols-outlined text-[20px]">replay</span>
+            </button>
+          </div>
+        
+          <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+            <div class="flex items-center gap-space-sm min-w-0">
+              <div class="w-11 h-11 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed flex flex-col items-center justify-center shrink-0">
+                <span class="font-mono-md text-mono-md">78</span>
+                <span class="font-label-sm text-label-sm opacity-80">PRI</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label-lg text-label-lg text-on-surface truncate">Electrostatics</span>
+                <div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+                  <span>Physics</span>
+                  <span>•</span>
+                  <span class="font-mono-sm text-mono-sm">9d ago</span>
+                  <span>•</span>
+                  <span class="font-mono-sm text-mono-sm">7.1%</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" data-revise="4" aria-label="Quick revise Electrostatics" class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center shrink-0 active:scale-90 transition-transform">
+              <span class="material-symbols-outlined text-[20px]">replay</span>
+            </button>
+          </div>
+        
+          <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+            <div class="flex items-center gap-space-sm min-w-0">
+              <div class="w-11 h-11 rounded-lg bg-secondary-container text-on-secondary-fixed flex flex-col items-center justify-center shrink-0">
+                <span class="font-mono-md text-mono-md">52</span>
+                <span class="font-label-sm text-label-sm opacity-80">PRI</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label-lg text-label-lg text-on-surface truncate">Thermodynamics</span>
+                <div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+                  <span>Chemistry</span>
+                  <span>•</span>
+                  <span class="font-mono-sm text-mono-sm">6d ago</span>
+                  <span>•</span>
+                  <span class="font-mono-sm text-mono-sm">5.4%</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" data-revise="5" aria-label="Quick revise Thermodynamics" class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center shrink-0 active:scale-90 transition-transform">
+              <span class="material-symbols-outlined text-[20px]">replay</span>
+            </button>
+          </div>
+        
+          <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+            <div class="flex items-center gap-space-sm min-w-0">
+              <div class="w-11 h-11 rounded-lg bg-secondary-container text-on-secondary-fixed flex flex-col items-center justify-center shrink-0">
+                <span class="font-mono-md text-mono-md">34</span>
+                <span class="font-label-sm text-label-sm opacity-80">PRI</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label-lg text-label-lg text-on-surface truncate">Vectors &amp; 3D</span>
+                <div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+                  <span>Maths</span>
+                  <span>•</span>
+                  <span class="font-mono-sm text-mono-sm">3d ago</span>
+                  <span>•</span>
+                  <span class="font-mono-sm text-mono-sm">6.0%</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" data-revise="6" aria-label="Quick revise Vectors &amp; 3D" class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center shrink-0 active:scale-90 transition-transform">
+              <span class="material-symbols-outlined text-[20px]">replay</span>
+            </button>
+          </div>
+        </div>
+</section>
+<!-- Delightful Floating Toast -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 z-40 hidden items-center gap-space-xs px-space-md py-2 rounded-full bg-inverse-surface text-inverse-on-surface shadow-xl font-label-md text-label-md whitespace-nowrap" id="radar-toast">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span id="radar-toast-msg">Revised today!</span>
+</div>
+</div>
+<script>
+  (function () {
+    let totalRevisions = 24;
+    let activeFilter = "All";
+
+    const chapters = [
+      { id: 1, name: "Rotational Motion", subject: "Physics", mastered: true, daysSince: 19, priority: 94, mockMistakes: 2, mistakeNote: "Moment of inertia axis shift", weightage: "6.7%" },
+      { id: 2, name: "Chemical Bonding", subject: "Chemistry", mastered: true, daysSince: 16, priority: 86, mockMistakes: 0, mistakeNote: "", weightage: "5.8%" },
+      { id: 3, name: "Definite Integration", subject: "Maths", mastered: true, daysSince: 15, priority: 88, mockMistakes: 1, mistakeNote: "King's property limits error", weightage: "6.2%" },
+      { id: 4, name: "Electrostatics", subject: "Physics", mastered: false, daysSince: 9, priority: 78, mockMistakes: 1, mistakeNote: "Gauss law symmetry sign", weightage: "7.1%" },
+      { id: 5, name: "Thermodynamics", subject: "Chemistry", mastered: true, daysSince: 6, priority: 52, mockMistakes: 0, mistakeNote: "", weightage: "5.4%" },
+      { id: 6, name: "Vectors & 3D", subject: "Maths", mastered: true, daysSince: 3, priority: 34, mockMistakes: 0, mistakeNote: "", weightage: "6.0%" }
+    ];
+
+    const kpiOverdue = document.getElementById("kpi-overdue");
+    const kpiBoosted = document.getElementById("kpi-boosted");
+    const kpiRevisions = document.getElementById("kpi-revisions");
+    const overdueBadge = document.getElementById("overdue-badge");
+    const overdueList = document.getElementById("overdue-list");
+    const boostedList = document.getElementById("boosted-list");
+    const timelineList = document.getElementById("timeline-list");
+    const toast = document.getElementById("radar-toast");
+    const toastMsg = document.getElementById("radar-toast-msg");
+
+    function showToast(msg) {
+      toastMsg.textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(window.__radarToastTimer);
+      window.__radarToastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2200);
+    }
+
+    function renderAll() {
+      const overdueChapters = chapters.filter(c => c.mastered && c.daysSince >= 14);
+      const boostedChapters = chapters.filter(c => c.mockMistakes > 0);
+
+      kpiOverdue.textContent = overdueChapters.length;
+      kpiBoosted.textContent = boostedChapters.length;
+      kpiRevisions.textContent = totalRevisions;
+      overdueBadge.textContent = `${overdueChapters.length} due`;
+
+      // Render Overdue List
+      if (overdueChapters.length === 0) {
+        overdueList.innerHTML = `
+          <div class="bg-secondary-container rounded-xl p-space-md flex items-center gap-space-sm">
+            <span class="material-symbols-outlined text-[24px] text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">celebration</span>
+            <div class="flex flex-col">
+              <span class="font-label-lg text-label-lg text-on-secondary-fixed">All caught up!</span>
+              <span class="font-body-sm text-body-sm text-on-secondary-container">No mastered chapters are overdue for revision.</span>
+            </div>
+          </div>`;
+      } else {
+        overdueList.innerHTML = overdueChapters.map(c => `
+          <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+            <div class="flex flex-col gap-space-xs min-w-0">
+              <div class="flex items-center gap-space-xs">
+                <span class="px-space-xs py-0.5 rounded-full bg-error-container text-on-error-container font-mono-sm text-mono-sm">${c.daysSince}d ago</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">${c.subject}</span>
+              </div>
+              <span class="font-label-lg text-label-lg text-on-surface truncate">${c.name}</span>
+            </div>
+            <button type="button" data-revise="${c.id}" class="shrink-0 inline-flex items-center gap-space-xs px-space-sm py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md shadow-sm active:scale-95 transition-transform">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+              Mark Revised Today
+            </button>
+          </div>
+        `).join("");
+      }
+
+      // Render Boosted List
+      if (boostedChapters.length === 0) {
+        boostedList.innerHTML = `
+          <div class="bg-surface-container-low rounded-xl p-space-md flex items-center gap-space-sm">
+            <span class="material-symbols-outlined text-[22px] text-on-surface-variant">verified_user</span>
+            <span class="font-body-sm text-body-sm text-on-surface-variant">No active mock test mistake boosts.</span>
+          </div>`;
+      } else {
+        boostedList.innerHTML = boostedChapters.map(c => `
+          <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+            <div class="flex items-start justify-between gap-space-sm">
+              <div class="flex flex-col gap-space-xs min-w-0">
+                <div class="flex items-center gap-space-xs">
+                  <span class="px-space-xs py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-mono-sm text-mono-sm">+${c.mockMistakes * 25} Boost</span>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">${c.subject}</span>
+                </div>
+                <span class="font-label-lg text-label-lg text-on-surface truncate">${c.name}</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">${c.mistakeNote || "Mock test error logged"}</span>
+              </div>
+              <button type="button" data-resolve="${c.id}" class="shrink-0 inline-flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md active:scale-95 transition-transform">
+                <span class="material-symbols-outlined text-[16px] text-secondary">task_alt</span>
+                Resolve
+              </button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // Render Timeline List sorted by priority desc
+      const filtered = chapters
+        .filter(c => activeFilter === "All" || c.subject === activeFilter)
+        .sort((a, b) => b.priority - a.priority);
+
+      timelineList.innerHTML = filtered.map(c => {
+        const urgencyBg = c.priority >= 80 ? "bg-error-container text-on-error-container" : c.priority >= 60 ? "bg-tertiary-fixed text-on-tertiary-fixed" : "bg-secondary-container text-on-secondary-fixed";
+        return `
+          <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+            <div class="flex items-center gap-space-sm min-w-0">
+              <div class="w-11 h-11 rounded-lg ${urgencyBg} flex flex-col items-center justify-center shrink-0">
+                <span class="font-mono-md text-mono-md">${c.priority}</span>
+                <span class="font-label-sm text-label-sm opacity-80">PRI</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label-lg text-label-lg text-on-surface truncate">${c.name}</span>
+                <div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+                  <span>${c.subject}</span>
+                  <span>&bull;</span>
+                  <span class="font-mono-sm text-mono-sm">${c.daysSince === 0 ? "Today" : c.daysSince + "d ago"}</span>
+                  <span>&bull;</span>
+                  <span class="font-mono-sm text-mono-sm">${c.weightage}</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" data-revise="${c.id}" aria-label="Quick revise ${c.name}" class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center shrink-0 active:scale-90 transition-transform">
+              <span class="material-symbols-outlined text-[20px]">replay</span>
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Event delegation for revise & resolve buttons
+    document.addEventListener("click", (e) => {
+      const reviseBtn = e.target.closest("[data-revise]");
+      if (reviseBtn) {
+        const id = Number(reviseBtn.getAttribute("data-revise"));
+        const ch = chapters.find(c => c.id === id);
+        if (ch) {
+          ch.daysSince = 0;
+          ch.priority = Math.max(15, ch.priority - 45);
+          totalRevisions += 1;
+          renderAll();
+          showToast(`${ch.name} marked revised today!`);
+        }
+        return;
+      }
+
+      const resolveBtn = e.target.closest("[data-resolve]");
+      if (resolveBtn) {
+        const id = Number(resolveBtn.getAttribute("data-resolve"));
+        const ch = chapters.find(c => c.id === id);
+        if (ch) {
+          ch.priority = Math.max(20, ch.priority - ch.mockMistakes * 25);
+          ch.mockMistakes = 0;
+          ch.mistakeNote = "";
+          renderAll();
+          showToast(`Mistake resolved for ${ch.name}`);
+        }
+        return;
+      }
+
+      const filterBtn = e.target.closest("[data-filter]");
+      if (filterBtn) {
+        activeFilter = filterBtn.getAttribute("data-filter");
+        document.querySelectorAll(".filter-pill").forEach(btn => {
+          if (btn.getAttribute("data-filter") === activeFilter) {
+            btn.className = "filter-pill px-space-md py-1.5 rounded-full bg-primary text-on-primary font-label-md text-label-md shrink-0 transition-colors";
+          } else {
+            btn.className = "filter-pill px-space-md py-1.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md shrink-0 transition-colors";
+          }
+        });
+        renderAll();
+      }
+    });
+
+    // Quick-Log Mistake Drawer
+    const toggleFormBtn = document.getElementById("toggle-log-mistake");
+    const closeFormBtn = document.getElementById("close-log-mistake");
+    const logForm = document.getElementById("log-mistake-form");
+
+    toggleFormBtn.addEventListener("click", () => {
+      logForm.classList.toggle("hidden");
+      logForm.classList.toggle("flex");
+    });
+
+    closeFormBtn.addEventListener("click", () => {
+      logForm.classList.add("hidden");
+      logForm.classList.remove("flex");
+    });
+
+    logForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const chName = document.getElementById("mistake-chapter").value;
+      const note = document.getElementById("mistake-note").value.trim();
+      const ch = chapters.find(c => c.name === chName);
+      if (ch) {
+        ch.mockMistakes += 1;
+        ch.mistakeNote = note;
+        ch.priority = Math.min(99, ch.priority + 25);
+      }
+      document.getElementById("mistake-note").value = "";
+      logForm.classList.add("hidden");
+      logForm.classList.remove("flex");
+      renderAll();
+      showToast(`Priority boosted for ${chName}`);
+    });
+
+    renderAll();
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/80 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-semibold"><div class="flex justify-around items-center h-16 px-space-sm"><a class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="autopilot" href="#"><span class="material-symbols-outlined text-[22px]">auto_awesome</span><span class="font-label-sm text-label-sm">Autopilot</span></a><a class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="lookup" href="#"><span class="material-symbols-outlined text-[22px]">search</span><span class="font-label-sm text-label-sm">Lookup</span></a><a aria-current="page" class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-space-xs transition-colors text-primary font-semibold" data-path="revision-radar" href="#"><span class="material-symbols-outlined text-[22px]">radar</span><span class="font-label-sm text-label-sm">Revision</span></a><a class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="syllabus-tracker" href="#"><span class="material-symbols-outlined text-[22px]">checklist</span><span class="font-label-sm text-label-sm">Syllabus</span></a></div></nav>
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span><style id="dark-theme-override">html.dark-theme, body.dark-theme { background-color: #031427 !important; color: #f8f9ff !important; } body.dark-theme header, body.dark-theme nav { background-color: rgba(3, 20, 39, 0.85) !important; border-color: #1e293b !important; } body.dark-theme main { background-color: #031427 !important; } body.dark-theme .bg-surface-container-lowest, body.dark-theme form#log-mistake-form { background-color: #0b1c30 !important; border: 1px solid #1e293b; } body.dark-theme .bg-surface-container-low { background-color: #112338 !important; } body.dark-theme .text-on-surface { color: #f8f9ff !important; } body.dark-theme .text-on-surface-variant { color: #94a3b8 !important; } body.dark-theme .bg-error-container { background-color: rgba(147, 0, 10, 0.35) !important; border: 1px solid rgba(244, 63, 94, 0.3); } body.dark-theme .text-on-error-container { color: #ffb4ab !important; } body.dark-theme .bg-tertiary-fixed { background-color: rgba(136, 85, 0, 0.35) !important; border: 1px solid rgba(255, 185, 95, 0.3); } body.dark-theme .text-on-tertiary-fixed, body.dark-theme .text-on-tertiary-fixed-variant { color: #ffb95f !important; } body.dark-theme .bg-secondary-container { background-color: rgba(0, 165, 114, 0.25) !important; border: 1px solid rgba(78, 222, 163, 0.3); } body.dark-theme .text-on-secondary-container, body.dark-theme .text-on-secondary-fixed { color: #6ffbbe !important; } body.dark-theme .text-error { color: #f43f5e !important; } body.dark-theme .text-tertiary { color: #ffb95f !important; } body.dark-theme input, body.dark-theme select { background-color: #112338 !important; color: #f8f9ff !important; border: 1px solid #1e293b; }</style><script>(function() {
+  const toggleBtn = document.getElementById('theme-toggle-btn');
+  const toggleIcon = document.getElementById('theme-toggle-icon');
+  const toggleLabel = document.getElementById('theme-toggle-label');
+
+  function applyTheme(isDark) {
+    document.documentElement.classList.toggle('dark-theme', isDark);
+    document.body.classList.toggle('dark-theme', isDark);
+    if (toggleIcon) toggleIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    if (toggleLabel) toggleLabel.textContent = isDark ? 'Light All' : 'Dark All';
+  }
+
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem('jee_autopilot_theme');
+  } catch (e) {}
+
+  applyTheme(savedTheme === 'dark');
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function() {
+      const isDark = !document.body.classList.contains('dark-theme');
+      applyTheme(isDark);
+      try {
+        localStorage.setItem('jee_autopilot_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    });
+  }
+})();</script>
+
+</body></html>

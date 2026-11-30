@@ -1,0 +1,8 @@
+{
+  "name": "JEE Autopilot",
+  "description": "JEE Main study autopilot with priority engine, chapter readiness advisor, spaced-repetition revision radar, and syllabus analytics.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

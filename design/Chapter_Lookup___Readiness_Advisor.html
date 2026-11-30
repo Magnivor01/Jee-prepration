@@ -1,0 +1,626 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><title>JEE Autopilot</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+html.dark, html.dark body, html.dark main { background-color: #031427 !important; color: #f8f9ff !important; }
+html.dark header, html.dark nav { background-color: rgba(3, 20, 39, 0.85) !important; }
+html.dark .bg-surface { background-color: #031427 !important; }
+html.dark .bg-surface-container-lowest { background-color: #0b1c30 !important; }
+html.dark .bg-surface-container-low { background-color: #102034 !important; }
+html.dark .bg-surface-container { background-color: #1b2b3f !important; }
+html.dark .text-on-surface { color: #f8f9ff !important; }
+html.dark .text-on-surface-variant { color: #c7c4d8 !important; }
+html.dark .text-primary { color: #c3c0ff !important; }
+html.dark .bg-primary-fixed { background-color: #26364a !important; }
+html.dark .text-on-primary-fixed-variant { color: #e2dfff !important; }
+</style><script>
+  (function () {
+    try {
+      if (localStorage.getItem('jee_autopilot_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  })();
+</script><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"inverse-primary":"#c3c0ff","secondary-fixed":"#6ffbbe","tertiary":"#684000","background":"#f8f9ff","outline":"#777587","surface-dim":"#cbdbf5","error-container":"#ffdad6","secondary-fixed-dim":"#4edea3","on-background":"#0b1c30","on-primary-fixed":"#0f0069","inverse-on-surface":"#eaf1ff","on-error":"#ffffff","primary-fixed-dim":"#c3c0ff","surface-bright":"#f8f9ff","on-primary-fixed-variant":"#3323cc","secondary":"#006c49","surface-container-high":"#dce9ff","on-surface":"#0b1c30","error":"#ba1a1a","primary-fixed":"#e2dfff","on-secondary-container":"#00714d","on-tertiary-container":"#ffd4a4","outline-variant":"#c7c4d8","surface-container-low":"#eff4ff","on-surface-variant":"#464555","on-secondary-fixed":"#002113","surface-tint":"#4d44e3","surface-container-highest":"#d3e4fe","surface-container-lowest":"#ffffff","primary-container":"#4f46e5","tertiary-fixed":"#ffddb8","on-error-container":"#93000a","on-tertiary-fixed-variant":"#653e00","on-primary":"#ffffff","surface":"#f8f9ff","tertiary-container":"#885500","surface-container":"#e5eeff","on-primary-container":"#dad7ff","on-tertiary":"#ffffff","surface-variant":"#d3e4fe","tertiary-fixed-dim":"#ffb95f","on-secondary":"#ffffff","on-secondary-fixed-variant":"#005236","secondary-container":"#6cf8bb","on-tertiary-fixed":"#2a1700","inverse-surface":"#213145","primary":"#3525cd"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xs":"0.25rem","space-sm":"0.5rem","space-xl":"2rem","margin":"1.5rem","gutter":"1rem","space-md":"1rem","space-lg":"1.5rem"},"fontFamily":{"headline-sm":["Inter"],"headline-lg":["Inter"],"headline-md":["Inter"],"label-md":["Inter"],"body-md":["Inter"],"headline-lg-mobile":["Inter"],"mono-lg":["JetBrains Mono"],"body-sm":["Inter"],"mono-sm":["JetBrains Mono"],"mono-md":["JetBrains Mono"],"body-lg":["Inter"],"label-sm":["Inter"],"label-lg":["Inter"]},"fontSize":{"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-lg-mobile":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"700"}],"mono-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"mono-sm":["12px",{"lineHeight":"16px","fontWeight":"500"}],"mono-md":["14px",{"lineHeight":"20px","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"500"}]}}}};</script></head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">bolt</span></div><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface truncate">JEE Autopilot</span><span class="font-label-sm text-label-sm text-on-primary-fixed-variant bg-primary-fixed px-space-xs rounded-full w-fit uppercase">Exam Mode</span></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Toggle Dark All" class="h-9 px-space-sm rounded-full bg-surface-container-low text-on-surface font-label-sm text-label-sm flex items-center gap-1.5 hover:bg-primary-fixed hover:text-on-primary-fixed-variant transition-colors shrink-0" id="dark-all-btn" onclick="const isDark = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('jee_autopilot_theme', isDark ? 'dark' : 'light'); } catch (e) {} this.querySelector('span.material-symbols-outlined').textContent = isDark ? 'light_mode' : 'dark_mode'; this.querySelector('.dark-all-label').textContent = isDark ? 'Light' : 'Dark All';" type="button"><span class="material-symbols-outlined text-[18px]">dark_mode</span><span class="dark-all-label">Dark All</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full px-margin pt-16 pb-24 bg-surface flex-1"><div class="flex flex-col w-full gap-space-md pb-space-lg">
+<!-- Search & Quick Jump Header -->
+<section class="flex flex-col gap-space-sm pt-space-sm">
+<div class="relative w-full">
+<div class="flex items-center gap-space-sm bg-surface-container-lowest rounded-xl px-space-md py-space-sm shadow-sm">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0">search</span>
+<input autocomplete="off" class="w-full bg-transparent font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none min-w-0" fdprocessedid="9ipu3f" id="chapter-search-input" placeholder="Search chapter or high-yield topic (e.g. Gauss Law, SN1)..." type="text">
+<button aria-label="Clear search" class="hidden w-7 h-7 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0 hover:bg-surface-container transition-colors" id="clear-search-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<!-- Live Autocomplete Dropdown -->
+<div class="hidden absolute left-0 right-0 top-full mt-space-xs bg-surface-container-lowest rounded-xl shadow-xl z-40 max-h-72 overflow-y-auto p-space-xs flex flex-col gap-space-xs" id="autocomplete-dropdown"></div>
+</div>
+<!-- Quick Subject / High-ROI Pills -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0 pr-space-xs">Quick Jump:</span>
+<button class="quick-jump-pill shrink-0 px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors" data-jump="electrostatics" fdprocessedid="3cnu34" type="button">
+        Electrostatics
+      </button>
+<button class="quick-jump-pill shrink-0 px-space-sm py-space-xs rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm hover:bg-primary-fixed hover:text-on-primary-fixed-variant transition-colors" data-jump="chemical-bonding" fdprocessedid="npbkkt" type="button">
+        Chemical Bonding
+      </button>
+<button class="quick-jump-pill shrink-0 px-space-sm py-space-xs rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm hover:bg-primary-fixed hover:text-on-primary-fixed-variant transition-colors" data-jump="definite-integration" fdprocessedid="67vl49" type="button">
+        Definite Integration
+      </button>
+<button class="quick-jump-pill shrink-0 px-space-sm py-space-xs rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm hover:bg-primary-fixed hover:text-on-primary-fixed-variant transition-colors" data-jump="coordination-compounds" type="button">
+        Coordination
+      </button>
+</div>
+</section>
+<!-- Chapter Title & Subject Strip -->
+<section class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-space-xs min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm uppercase" id="chapter-subject-badge">Physics</span>
+<span class="px-space-sm py-space-xs rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm" id="chapter-class-badge">Class 12</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface truncate" id="chapter-title">Electrostatics</h1>
+</div>
+<div class="flex flex-col items-end shrink-0 bg-surface-container-lowest rounded-xl px-space-sm py-space-xs shadow-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Weightage</span>
+<span class="font-mono-lg text-mono-lg text-primary" id="chapter-weightage-hero">6.8%</span>
+</div>
+</section>
+<!-- Personalized Verdict Banner -->
+<section class="rounded-xl p-space-md shadow-sm flex items-start gap-space-sm transition-colors bg-tertiary-fixed text-on-tertiary-fixed-variant" id="verdict-banner">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest/80 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]" id="verdict-icon" style="font-variation-settings: 'FILL' 1;">quiz</span>
+</div>
+<div class="flex flex-col gap-space-xs min-w-0 flex-1">
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase opacity-80">Should I do this right now?</span>
+</div>
+<span class="font-headline-sm text-headline-sm" id="verdict-title">Solve PYQs First</span>
+<p class="font-body-sm text-body-sm opacity-90" id="verdict-reason">Theory is underway—jump straight into the last 5 years of JEE Main PYQs now.</p>
+</div>
+</section>
+<!-- Clickable Prerequisite Pills -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">account_tree</span>
+        Prerequisites (Tap to jump)
+      </span>
+<span class="font-label-sm text-label-sm text-secondary" id="prereq-status-hint">All clear</span>
+</div>
+<div class="flex flex-wrap gap-space-xs" id="prereq-pills-container"><button type="button" class="px-space-sm py-space-xs rounded-full font-label-sm text-label-sm flex items-center gap-space-xs transition-colors bg-secondary-container text-on-secondary-container"><span class="material-symbols-outlined text-[14px]">check_circle</span>Vectors &amp; 3D Geometry</button><button type="button" class="px-space-sm py-space-xs rounded-full font-label-sm text-label-sm flex items-center gap-space-xs transition-colors bg-secondary-container text-on-secondary-container"><span class="material-symbols-outlined text-[14px]">check_circle</span>Work, Energy &amp; Power</button></div>
+</section>
+<!-- Metadata Chips Grid -->
+<section class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Expected Qs / Shift</span>
+<span class="font-mono-md text-mono-md text-on-surface" id="meta-questions">2–3 Qs</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Effort-to-Marks ROI</span>
+<span class="font-mono-md text-mono-md text-secondary" id="meta-roi">Very High</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Difficulty</span>
+<span class="font-mono-md text-mono-md text-on-surface" id="meta-difficulty">Moderate</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">NCERT Reliance</span>
+<span class="font-mono-md text-mono-md text-on-surface" id="meta-ncert">Medium</span>
+</div>
+<div class="col-span-2 bg-surface-container-low rounded-xl p-space-sm flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-tertiary">warning</span>
+        Section B Numerical Risk
+      </span>
+<span class="px-space-sm py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm" id="meta-numerical-risk">High (Calc-heavy)</span>
+</div>
+</section>
+<!-- High-Yield Exam Topics -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">local_fire_department</span>
+        Top High-Yield Topics
+      </h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">NTA 2020–25</span>
+</div>
+<ul class="flex flex-col gap-space-xs" id="high-yield-list">
+          <li class="flex items-start gap-space-sm bg-surface-container-low rounded-lg p-space-sm">
+            <span class="font-mono-sm text-mono-sm text-primary shrink-0">01</span>
+            <span class="font-body-sm text-body-sm text-on-surface">Gauss's Law &amp; Flux through symmetric surfaces</span>
+          </li>
+          <li class="flex items-start gap-space-sm bg-surface-container-low rounded-lg p-space-sm">
+            <span class="font-mono-sm text-mono-sm text-primary shrink-0">02</span>
+            <span class="font-body-sm text-body-sm text-on-surface">Electric Dipole in uniform &amp; non-uniform fields</span>
+          </li>
+          <li class="flex items-start gap-space-sm bg-surface-container-low rounded-lg p-space-sm">
+            <span class="font-mono-sm text-mono-sm text-primary shrink-0">03</span>
+            <span class="font-body-sm text-body-sm text-on-surface">Potential &amp; Field due to charged rings/shells</span>
+          </li>
+          <li class="flex items-start gap-space-sm bg-surface-container-low rounded-lg p-space-sm">
+            <span class="font-mono-sm text-mono-sm text-primary shrink-0">04</span>
+            <span class="font-body-sm text-body-sm text-on-surface">Dielectrics &amp; energy stored in Capacitors</span>
+          </li></ul>
+</section>
+<!-- Key Formulas in Monospace Cards -->
+<section class="flex flex-col gap-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">function</span>
+      Key Formula Sheet
+    </h2>
+<div class="flex flex-col gap-space-xs" id="formulas-container">
+          <div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col gap-space-xs">
+            <span class="font-label-sm text-label-sm text-on-surface-variant">Gauss's Law</span>
+            <code class="font-mono-md text-mono-md text-primary bg-surface-container-low rounded-lg px-space-sm py-space-xs overflow-x-auto">Φ = ∮ E·dA = q_in / ε₀</code>
+          </div>
+          <div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col gap-space-xs">
+            <span class="font-label-sm text-label-sm text-on-surface-variant">Dipole Torque &amp; Energy</span>
+            <code class="font-mono-md text-mono-md text-primary bg-surface-container-low rounded-lg px-space-sm py-space-xs overflow-x-auto">τ = p × E  |  U = -p · E</code>
+          </div>
+          <div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col gap-space-xs">
+            <span class="font-label-sm text-label-sm text-on-surface-variant">Energy Density</span>
+            <code class="font-mono-md text-mono-md text-primary bg-surface-container-low rounded-lg px-space-sm py-space-xs overflow-x-auto">u = ½ ε₀ E²</code>
+          </div></div>
+</section>
+<!-- Inline Progress Controls -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">tune</span>
+        Your Progress &amp; Notes
+      </h2>
+<span class="hidden px-space-sm py-space-xs rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm" id="save-toast">
+        Saved
+      </span>
+</div>
+<!-- Status Dropdown & Last Revised -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="status-select">Chapter Status</label>
+<select class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg px-space-sm py-space-sm focus:outline-none" fdprocessedid="gtqhh" id="status-select">
+<option value="not-started">Not Started</option>
+<option value="in-progress">In Progress</option>
+<option value="mastered">Mastered</option>
+</select>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="last-revised-input">Last Revised</label>
+<input class="w-full bg-surface-container-low text-on-surface font-mono-sm text-mono-sm rounded-lg px-space-sm py-space-sm focus:outline-none" id="last-revised-input" type="date">
+</div>
+</div>
+<!-- PYQs Solved Checkbox & Log Mistake Button -->
+<div class="flex items-center justify-between gap-space-sm bg-surface-container-low rounded-lg p-space-sm">
+<label class="flex items-center gap-space-sm cursor-pointer select-none">
+<input class="w-4 h-4 accent-primary rounded" id="pyqs-checkbox" type="checkbox">
+<span class="font-label-lg text-label-lg text-on-surface">PYQs Solved (Last 5 Yrs)</span>
+</label>
+<button class="px-space-sm py-space-xs rounded-lg bg-error-container text-on-error-container font-label-sm text-label-sm flex items-center gap-space-xs hover:opacity-90 transition-opacity shrink-0" fdprocessedid="mwh01u" id="log-mistake-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">add_alert</span>
+        Log Mistake (<span id="mistake-count">2</span>)
+      </button>
+</div>
+<!-- Weak-Spot Notes -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="weak-spot-notes">Weak-Spot Notes</label>
+<textarea class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg p-space-sm placeholder:text-outline focus:outline-none resize-none" id="weak-spot-notes" placeholder="Jot down silly mistakes, tricky sign conventions, or exceptions..." rows="3"></textarea>
+</div>
+</section>
+</div>
+<script>
+  (function () {
+    const darkAllBtn = document.getElementById('dark-all-btn');
+    if (darkAllBtn && document.documentElement.classList.contains('dark')) {
+      darkAllBtn.querySelector('span.material-symbols-outlined').textContent = 'light_mode';
+      darkAllBtn.querySelector('.dark-all-label').textContent = 'Light';
+    }
+
+    const SYLLABUS = {
+      "electrostatics": {
+        id: "electrostatics",
+        name: "Electrostatics",
+        subject: "Physics",
+        classLevel: "Class 12",
+        weightage: "6.8%",
+        questions: "2–3 Qs",
+        difficulty: "Moderate",
+        roi: "Very High",
+        ncert: "Medium",
+        numericalRisk: "High (Calc-heavy)",
+        prerequisites: ["vectors-3d", "work-energy-power"],
+        topics: [
+          "Gauss's Law & Flux through symmetric surfaces",
+          "Electric Dipole in uniform & non-uniform fields",
+          "Potential & Field due to charged rings/shells",
+          "Dielectrics & energy stored in Capacitors"
+        ],
+        formulas: [
+          { label: "Gauss's Law", expr: "Φ = ∮ E·dA = q_in / ε₀" },
+          { label: "Dipole Torque & Energy", expr: "τ = p × E  |  U = -p · E" },
+          { label: "Energy Density", expr: "u = ½ ε₀ E²" }
+        ],
+        status: "in-progress",
+        pyqsSolved: false,
+        lastRevised: "2025-02-14",
+        mistakes: 2,
+        notes: "Watch out for sign of work done by external agent vs electric field."
+      },
+      "vectors-3d": {
+        id: "vectors-3d",
+        name: "Vectors & 3D Geometry",
+        subject: "Mathematics",
+        classLevel: "Class 12",
+        weightage: "7.2%",
+        questions: "2–3 Qs",
+        difficulty: "Easy–Mod",
+        roi: "Highest",
+        ncert: "Low",
+        numericalRisk: "Low (Formulaic)",
+        prerequisites: [],
+        topics: [
+          "Shortest distance between skew lines",
+          "Scalar & Vector triple product identities",
+          "Image of a point in a line / plane",
+          "Angle bisectors & projection of vectors"
+        ],
+        formulas: [
+          { label: "Skew Lines Distance", expr: "d = |(a₂ - a₁) · (b₁ × b₂)| / |b₁ × b₂|" },
+          { label: "Vector Triple Product", expr: "a × (b × c) = (a·c)b - (a·b)c" }
+        ],
+        status: "mastered",
+        pyqsSolved: true,
+        lastRevised: "2025-02-18",
+        mistakes: 0,
+        notes: "Always verify direction ratios before computing cross product."
+      },
+      "work-energy-power": {
+        id: "work-energy-power",
+        name: "Work, Energy & Power",
+        subject: "Physics",
+        classLevel: "Class 11",
+        weightage: "3.5%",
+        questions: "1–2 Qs",
+        difficulty: "Easy",
+        roi: "High",
+        ncert: "Low",
+        numericalRisk: "Medium",
+        prerequisites: [],
+        topics: [
+          "Work-Energy Theorem with variable forces",
+          "Vertical circular motion & tension conditions",
+          "Conservation of mechanical energy & springs"
+        ],
+        formulas: [
+          { label: "Work-Energy Theorem", expr: "W_net = ΔK = K_f - K_i" },
+          { label: "Spring Potential", expr: "U_s = ½ k x²" }
+        ],
+        status: "mastered",
+        pyqsSolved: true,
+        lastRevised: "2025-02-10",
+        mistakes: 1,
+        notes: ""
+      },
+      "chemical-bonding": {
+        id: "chemical-bonding",
+        name: "Chemical Bonding",
+        subject: "Chemistry",
+        classLevel: "Class 11",
+        weightage: "6.5%",
+        questions: "2–3 Qs",
+        difficulty: "Easy–Mod",
+        roi: "Very High",
+        ncert: "Very High",
+        numericalRisk: "Low (Conceptual)",
+        prerequisites: [],
+        topics: [
+          "VSEPR shapes & lone-pair distortions",
+          "Molecular Orbital Theory (Bond Order, Magnetism)",
+          "Fajan's Rule & Dipole Moment exceptions",
+          "Hydrogen bonding & boiling point trends"
+        ],
+        formulas: [
+          { label: "Bond Order (MOT)", expr: "BO = ½ (N_b - N_a)" },
+          { label: "Formal Charge", expr: "FC = V - L - ½ S" }
+        ],
+        status: "in-progress",
+        pyqsSolved: true,
+        lastRevised: "2025-02-12",
+        mistakes: 1,
+        notes: "Revise B₂, C₂, N₂ vs O₂, F₂ MO energy ordering."
+      },
+      "coordination-compounds": {
+        id: "coordination-compounds",
+        name: "Coordination Compounds",
+        subject: "Chemistry",
+        classLevel: "Class 12",
+        weightage: "6.2%",
+        questions: "2 Qs",
+        difficulty: "Moderate",
+        roi: "Very High",
+        ncert: "Very High",
+        numericalRisk: "Low",
+        prerequisites: ["chemical-bonding"],
+        topics: [
+          "Crystal Field Splitting (Δ_o vs Δ_t) & spectrochemical series",
+          "Magnetic moment & inner/outer orbital complexes",
+          "Geometrical & Optical isomerism in [MA₂B₂C₂]",
+          "IUPAC naming & Werner's theory"
+        ],
+        formulas: [
+          { label: "Spin-Only Magnetic Moment", expr: "μ = √(n(n + 2)) BM" },
+          { label: "CFSE (Octahedral)", expr: "CFSE = (-0.4 t₂g + 0.6 eg) Δ_o" }
+        ],
+        status: "not-started",
+        pyqsSolved: false,
+        lastRevised: "",
+        mistakes: 0,
+        notes: ""
+      },
+      "definite-integration": {
+        id: "definite-integration",
+        name: "Definite Integration",
+        subject: "Mathematics",
+        classLevel: "Class 12",
+        weightage: "5.8%",
+        questions: "2 Qs",
+        difficulty: "Hard",
+        roi: "High",
+        ncert: "Low",
+        numericalRisk: "High (Algebraic)",
+        prerequisites: ["vectors-3d"],
+        topics: [
+          "King's Property & Queen's Property",
+          "Leibniz Rule (differentiation under integral)",
+          "Limit of a sum as definite integral",
+          "Walli's formula & periodic function integrals"
+        ],
+        formulas: [
+          { label: "King's Property", expr: "∫ₐᵇ f(x)dx = ∫ₐᵇ f(a + b - x)dx" },
+          { label: "Leibniz Rule", expr: "d/dx ∫_{g(x)}^{h(x)} f(t)dt = f(h)h' - f(g)g'" }
+        ],
+        status: "not-started",
+        pyqsSolved: false,
+        lastRevised: "",
+        mistakes: 0,
+        notes: ""
+      }
+    };
+
+    let currentId = "electrostatics";
+
+    const searchInput = document.getElementById("chapter-search-input");
+    const clearSearchBtn = document.getElementById("clear-search-btn");
+    const dropdown = document.getElementById("autocomplete-dropdown");
+    const statusSelect = document.getElementById("status-select");
+    const pyqsCheckbox = document.getElementById("pyqs-checkbox");
+    const lastRevisedInput = document.getElementById("last-revised-input");
+    const logMistakeBtn = document.getElementById("log-mistake-btn");
+    const mistakeCountEl = document.getElementById("mistake-count");
+    const notesTextarea = document.getElementById("weak-spot-notes");
+    const saveToast = document.getElementById("save-toast");
+
+    function showSavedToast() {
+      saveToast.classList.remove("hidden");
+      clearTimeout(window.__saveTimer);
+      window.__saveTimer = setTimeout(() => saveToast.classList.add("hidden"), 1500);
+    }
+
+    function computeVerdict(ch) {
+      const incompletePrereq = ch.prerequisites.find(
+        (pid) => SYLLABUS[pid] && SYLLABUS[pid].status !== "mastered"
+      );
+
+      if (ch.status === "mastered") {
+        return {
+          title: "Mastered — Revise",
+          reason: "Great job! Keep it sharp with a quick 15-min formula & mistake-log scan.",
+          icon: "verified",
+          bg: "bg-primary-fixed",
+          text: "text-on-primary-fixed-variant"
+        };
+      }
+      if (incompletePrereq) {
+        return {
+          title: "Finish Prerequisite First",
+          reason: `Complete "${SYLLABUS[incompletePrereq].name}" first so this chapter clicks effortlessly.`,
+          icon: "account_tree",
+          bg: "bg-tertiary-fixed",
+          text: "text-on-tertiary-fixed-variant"
+        };
+      }
+      if (ch.status === "in-progress" && !ch.pyqsSolved) {
+        return {
+          title: "Solve PYQs First",
+          reason: "Theory is underway—jump straight into the last 5 years of JEE Main PYQs now.",
+          icon: "quiz",
+          bg: "bg-tertiary-fixed",
+          text: "text-on-tertiary-fixed-variant"
+        };
+      }
+      if (ch.roi === "Very High" || ch.roi === "Highest") {
+        return {
+          title: "Do Now — High ROI",
+          reason: `Prerequisites are clear and ${ch.questions} per shift makes this a top score booster.`,
+          icon: "rocket_launch",
+          bg: "bg-secondary-container",
+          text: "text-on-secondary-container"
+        };
+      }
+      return {
+        title: "Do Later",
+        reason: "Lower immediate ROI compared to your pending high-weightage chapters.",
+        icon: "schedule",
+        bg: "bg-surface-container",
+        text: "text-on-surface-variant"
+      };
+    }
+
+    function renderChapter(id) {
+      const ch = SYLLABUS[id];
+      if (!ch) return;
+      currentId = id;
+
+      document.getElementById("chapter-subject-badge").textContent = ch.subject;
+      document.getElementById("chapter-class-badge").textContent = ch.classLevel;
+      document.getElementById("chapter-title").textContent = ch.name;
+      document.getElementById("chapter-weightage-hero").textContent = ch.weightage;
+
+      document.getElementById("meta-questions").textContent = ch.questions;
+      document.getElementById("meta-roi").textContent = ch.roi;
+      document.getElementById("meta-difficulty").textContent = ch.difficulty;
+      document.getElementById("meta-ncert").textContent = ch.ncert;
+      document.getElementById("meta-numerical-risk").textContent = ch.numericalRisk;
+
+      // Verdict
+      const v = computeVerdict(ch);
+      const banner = document.getElementById("verdict-banner");
+      banner.className = `rounded-xl p-space-md shadow-sm flex items-start gap-space-sm transition-colors ${v.bg} ${v.text}`;
+      document.getElementById("verdict-icon").textContent = v.icon;
+      document.getElementById("verdict-title").textContent = v.title;
+      document.getElementById("verdict-reason").textContent = v.reason;
+
+      // Prerequisites
+      const prereqContainer = document.getElementById("prereq-pills-container");
+      const prereqHint = document.getElementById("prereq-status-hint");
+      prereqContainer.innerHTML = "";
+      if (ch.prerequisites.length === 0) {
+        prereqHint.textContent = "Standalone";
+        prereqContainer.innerHTML = `<span class="px-space-sm py-space-xs rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">No prerequisites needed</span>`;
+      } else {
+        const allDone = ch.prerequisites.every((pid) => SYLLABUS[pid]?.status === "mastered");
+        prereqHint.textContent = allDone ? "All clear" : "Pending";
+        prereqHint.className = `font-label-sm text-label-sm ${allDone ? "text-secondary" : "text-tertiary"}`;
+        ch.prerequisites.forEach((pid) => {
+          const p = SYLLABUS[pid];
+          if (!p) return;
+          const isDone = p.status === "mastered";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `px-space-sm py-space-xs rounded-full font-label-sm text-label-sm flex items-center gap-space-xs transition-colors ${
+            isDone
+              ? "bg-secondary-container text-on-secondary-container"
+              : "bg-tertiary-fixed text-on-tertiary-fixed-variant"
+          }`;
+          btn.innerHTML = `<span class="material-symbols-outlined text-[14px]">${isDone ? "check_circle" : "arrow_forward"}</span>${p.name}`;
+          btn.addEventListener("click", () => renderChapter(pid));
+          prereqContainer.appendChild(btn);
+        });
+      }
+
+      // High-Yield Topics
+      const topicsList = document.getElementById("high-yield-list");
+      topicsList.innerHTML = ch.topics
+        .map(
+          (t, i) => `
+          <li class="flex items-start gap-space-sm bg-surface-container-low rounded-lg p-space-sm">
+            <span class="font-mono-sm text-mono-sm text-primary shrink-0">0${i + 1}</span>
+            <span class="font-body-sm text-body-sm text-on-surface">${t}</span>
+          </li>`
+        )
+        .join("");
+
+      // Formulas
+      const formulasContainer = document.getElementById("formulas-container");
+      formulasContainer.innerHTML = ch.formulas
+        .map(
+          (f) => `
+          <div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col gap-space-xs">
+            <span class="font-label-sm text-label-sm text-on-surface-variant">${f.label}</span>
+            <code class="font-mono-md text-mono-md text-primary bg-surface-container-low rounded-lg px-space-sm py-space-xs overflow-x-auto">${f.expr}</code>
+          </div>`
+        )
+        .join("");
+
+      // Controls
+      statusSelect.value = ch.status;
+      pyqsCheckbox.checked = ch.pyqsSolved;
+      lastRevisedInput.value = ch.lastRevised;
+      mistakeCountEl.textContent = ch.mistakes;
+      notesTextarea.value = ch.notes;
+    }
+
+    // Live Autocomplete
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      clearSearchBtn.classList.toggle("hidden", q.length === 0);
+      if (!q) {
+        dropdown.classList.add("hidden");
+        return;
+      }
+      const matches = Object.values(SYLLABUS).filter(
+        (ch) =>
+          ch.name.toLowerCase().includes(q) ||
+          ch.subject.toLowerCase().includes(q) ||
+          ch.topics.some((t) => t.toLowerCase().includes(q))
+      );
+      if (matches.length === 0) {
+        dropdown.innerHTML = `<div class="p-space-sm font-body-sm text-body-sm text-on-surface-variant">No matching NTA syllabus chapter found.</div>`;
+      } else {
+        dropdown.innerHTML = matches
+          .map(
+            (ch) => `
+            <button type="button" data-id="${ch.id}" class="autocomplete-item w-full text-left p-space-sm rounded-lg hover:bg-surface-container-low flex items-center justify-between gap-space-sm transition-colors">
+              <div class="flex flex-col min-w-0">
+                <span class="font-label-lg text-label-lg text-on-surface truncate">${ch.name}</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant truncate">${ch.subject} • ${ch.topics[0]}</span>
+              </div>
+              <span class="font-mono-sm text-mono-sm text-primary shrink-0">${ch.weightage}</span>
+            </button>`
+          )
+          .join("");
+      }
+      dropdown.classList.remove("hidden");
+    });
+
+    dropdown.addEventListener("click", (e) => {
+      const btn = e.target.closest(".autocomplete-item");
+      if (!btn) return;
+      renderChapter(btn.dataset.id);
+      dropdown.classList.add("hidden");
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      dropdown.classList.add("hidden");
+    });
+
+    document.querySelectorAll(".quick-jump-pill").forEach((pill) => {
+      pill.addEventListener("click", () => renderChapter(pill.dataset.jump));
+    });
+
+    // Progress Controls
+    statusSelect.addEventListener("change", () => {
+      SYLLABUS[currentId].status = statusSelect.value;
+      renderChapter(currentId);
+      showSavedToast();
+    });
+
+    pyqsCheckbox.addEventListener("change", () => {
+      SYLLABUS[currentId].pyqsSolved = pyqsCheckbox.checked;
+      renderChapter(currentId);
+      showSavedToast();
+    });
+
+    lastRevisedInput.addEventListener("change", () => {
+      SYLLABUS[currentId].lastRevised = lastRevisedInput.value;
+      showSavedToast();
+    });
+
+    logMistakeBtn.addEventListener("click", () => {
+      SYLLABUS[currentId].mistakes += 1;
+      mistakeCountEl.textContent = SYLLABUS[currentId].mistakes;
+      showSavedToast();
+    });
+
+    notesTextarea.addEventListener("input", () => {
+      SYLLABUS[currentId].notes = notesTextarea.value;
+      showSavedToast();
+    });
+
+    renderChapter(currentId);
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/80 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-semibold"><div class="flex justify-around items-center h-16 px-space-sm"><a class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="autopilot" href="#"><span class="material-symbols-outlined text-[22px]">auto_awesome</span><span class="font-label-sm text-label-sm">Autopilot</span></a><a aria-current="page" class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-space-xs transition-colors text-primary font-semibold" data-path="lookup" href="#"><span class="material-symbols-outlined text-[22px]">search</span><span class="font-label-sm text-label-sm">Lookup</span></a><a class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="revision-radar" href="#"><span class="material-symbols-outlined text-[22px]">radar</span><span class="font-label-sm text-label-sm">Revision</span></a><a class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="syllabus-tracker" href="#"><span class="material-symbols-outlined text-[22px]">checklist</span><span class="font-label-sm text-label-sm">Syllabus</span></a></div></nav>
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span>
+
+</body></html>

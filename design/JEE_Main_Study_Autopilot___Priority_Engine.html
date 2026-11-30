@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><title>JEE Autopilot</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+html.dark, html.dark body, html.dark .bg-surface, html.dark header, html.dark nav { background-color: #031427 !important; color: #f8f9ff !important; }
+html.dark .bg-surface-container-lowest { background-color: #0b1c30 !important; }
+html.dark .bg-surface-container-low { background-color: #0b1c30 !important; }
+html.dark .bg-surface-container { background-color: #102034 !important; }
+html.dark .text-on-surface { color: #f8f9ff !important; }
+html.dark .text-on-surface-variant { color: #c7c4d8 !important; }
+</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"inverse-primary":"#c3c0ff","secondary-fixed":"#6ffbbe","tertiary":"#684000","background":"#f8f9ff","outline":"#777587","surface-dim":"#cbdbf5","error-container":"#ffdad6","secondary-fixed-dim":"#4edea3","on-background":"#0b1c30","on-primary-fixed":"#0f0069","inverse-on-surface":"#eaf1ff","on-error":"#ffffff","primary-fixed-dim":"#c3c0ff","surface-bright":"#f8f9ff","on-primary-fixed-variant":"#3323cc","secondary":"#006c49","surface-container-high":"#dce9ff","on-surface":"#0b1c30","error":"#ba1a1a","primary-fixed":"#e2dfff","on-secondary-container":"#00714d","on-tertiary-container":"#ffd4a4","outline-variant":"#c7c4d8","surface-container-low":"#eff4ff","on-surface-variant":"#464555","on-secondary-fixed":"#002113","surface-tint":"#4d44e3","surface-container-highest":"#d3e4fe","surface-container-lowest":"#ffffff","primary-container":"#4f46e5","tertiary-fixed":"#ffddb8","on-error-container":"#93000a","on-tertiary-fixed-variant":"#653e00","on-primary":"#ffffff","surface":"#f8f9ff","tertiary-container":"#885500","surface-container":"#e5eeff","on-primary-container":"#dad7ff","on-tertiary":"#ffffff","surface-variant":"#d3e4fe","tertiary-fixed-dim":"#ffb95f","on-secondary":"#ffffff","on-secondary-fixed-variant":"#005236","secondary-container":"#6cf8bb","on-tertiary-fixed":"#2a1700","inverse-surface":"#213145","primary":"#3525cd"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xs":"0.25rem","space-sm":"0.5rem","space-xl":"2rem","margin":"1.5rem","gutter":"1rem","space-md":"1rem","space-lg":"1.5rem"},"fontFamily":{"headline-sm":["Inter"],"headline-lg":["Inter"],"headline-md":["Inter"],"label-md":["Inter"],"body-md":["Inter"],"headline-lg-mobile":["Inter"],"mono-lg":["JetBrains Mono"],"body-sm":["Inter"],"mono-sm":["JetBrains Mono"],"mono-md":["JetBrains Mono"],"body-lg":["Inter"],"label-sm":["Inter"],"label-lg":["Inter"]},"fontSize":{"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-lg-mobile":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"700"}],"mono-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"mono-sm":["12px",{"lineHeight":"16px","fontWeight":"500"}],"mono-md":["14px",{"lineHeight":"20px","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"500"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">bolt</span></div><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface truncate">JEE Autopilot</span><span class="font-label-sm text-label-sm text-on-primary-fixed-variant bg-primary-fixed px-space-xs rounded-full w-fit uppercase">Exam Mode</span></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Dark All" class="h-9 px-space-sm rounded-full flex items-center justify-center gap-1 bg-primary text-on-primary font-label-sm text-label-sm shadow-sm active:scale-[0.97] transition-all" id="theme-toggle-btn" type="button"><span class="material-symbols-outlined text-[16px] dark:hidden">dark_mode</span><span class="material-symbols-outlined text-[16px] hidden dark:inline text-tertiary">light_mode</span><span class="dark:hidden">Dark All</span><span class="hidden dark:inline">Light All</span></button><button aria-label="Cloud Sync" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">cloud_sync</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full px-margin pt-16 pb-24 bg-surface flex-1"><div class="flex flex-col w-full gap-space-md pb-space-lg">
+<!-- Storage Blocked Warning Banner (hidden by default) -->
+<div class="hidden rounded-xl bg-error-container text-on-error-container p-space-md flex items-start gap-space-sm shadow-sm" id="storage-warning-banner">
+<span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5">warning</span>
+<div class="flex flex-col gap-space-xs min-w-0 flex-1">
+<span class="font-label-lg text-label-lg">Local Storage Restricted</span>
+<p class="font-body-sm text-body-sm">Your browser is blocking localStorage. Changes will work for this session, but please use Cloud Sync or Export JSON to save your progress.</p>
+</div>
+</div>
+<!-- Top Controls: Exam Mode & Time Filter -->
+<section class="flex flex-col gap-space-sm pt-space-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">tune</span>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Exam Mode</span>
+</div>
+<span class="font-label-sm text-label-sm bg-secondary-container text-on-secondary-container px-space-sm py-0.5 rounded-full flex items-center gap-1" id="autopilot-status-pill">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+        Engine Live
+      </span>
+</div>
+<!-- Exam Mode Pills -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1" id="exam-mode-pills">
+<button class="exam-mode-btn shrink-0 px-space-md py-space-sm rounded-full font-label-md text-label-md transition-all bg-surface-container-low text-on-surface-variant hover:bg-surface-container" data-mode="full" type="button">
+        Full Prep 6+ Months
+      </button>
+<button class="exam-mode-btn shrink-0 px-space-md py-space-sm rounded-full font-label-md text-label-md transition-all bg-primary text-on-primary shadow-sm" data-mode="sprint" type="button">
+        Revision Sprint 2–3 Months
+      </button>
+<button class="exam-mode-btn shrink-0 px-space-md py-space-sm rounded-full font-label-md text-label-md transition-all bg-surface-container-low text-on-surface-variant hover:bg-surface-container" data-mode="crash" type="button">
+        Final 30-Day Crash
+      </button>
+</div>
+<!-- Today's Study Plan Time Filter -->
+<div class="flex items-center justify-between bg-surface-container-low rounded-xl p-space-sm">
+<div class="flex items-center gap-space-xs pl-space-xs">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">schedule</span>
+<span class="font-label-md text-label-md text-on-surface">Today's Plan</span>
+</div>
+<div class="flex items-center gap-space-xs" id="time-filter-pills">
+<button class="time-btn px-space-sm py-1 rounded-lg font-mono-sm text-mono-sm transition-all bg-surface-container-lowest text-on-surface-variant" data-hours="1" type="button">1 hr</button>
+<button class="time-btn px-space-sm py-1 rounded-lg font-mono-sm text-mono-sm transition-all bg-primary text-on-primary shadow-sm" data-hours="2" type="button">2 hrs</button>
+<button class="time-btn px-space-sm py-1 rounded-lg font-mono-sm text-mono-sm transition-all bg-surface-container-lowest text-on-surface-variant" data-hours="4" type="button">4 hrs</button>
+</div>
+</div>
+</section>
+<!-- #1 Recommended Next Chapter Hero Card -->
+<section class="relative rounded-xl bg-surface-container-lowest p-space-md shadow-md overflow-hidden" id="hero-recommendation">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 pointer-events-none"></div>
+<div class="relative flex flex-col gap-space-md">
+<!-- Top Badge Row -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-space-xs min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed-variant px-space-sm py-0.5 rounded-full uppercase">#1 Recommended Next</span>
+<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-space-sm py-0.5 rounded-full" id="hero-subject-tag">Maths</span>
+<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-space-sm py-0.5 rounded-full" id="hero-class-tag">Class 12</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1" id="hero-chapter-title">Vectors &amp; 3D Geometry</h2>
+</div>
+<!-- Priority Score Badge -->
+<div class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-xl px-space-md py-space-sm shrink-0 shadow-sm">
+<span class="font-mono-lg text-mono-lg leading-none" id="hero-score">99</span>
+<span class="font-label-sm text-label-sm opacity-90 uppercase mt-0.5">Priority</span>
+</div>
+</div>
+<!-- Key Metrics Strip -->
+<div class="grid grid-cols-3 gap-space-sm bg-surface-container-low rounded-xl p-space-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Expected / Shift</span>
+<span class="font-mono-md text-mono-md text-on-surface" id="hero-questions">2.5 Qs</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Weightage</span>
+<span class="font-mono-md text-mono-md text-on-surface" id="hero-weightage">7.5%</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">ROI &amp; Status</span>
+<span class="font-mono-md text-mono-md text-secondary" id="hero-roi">High ROI</span>
+</div>
+</div>
+<!-- Bulleted Reasons -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Why Autopilot Picked This</span>
+<ul class="flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface" id="hero-reasons"><li class="flex items-start gap-space-xs"><span class="material-symbols-outlined text-primary text-[16px] shrink-0 mt-0.5">arrow_right</span><span>High exam yield: 7.5% weightage (~2.5 Qs/shift).</span></li><li class="flex items-start gap-space-xs"><span class="material-symbols-outlined text-primary text-[16px] shrink-0 mt-0.5">arrow_right</span><span>Unstarted chapter with strong score-boosting potential.</span></li><li class="flex items-start gap-space-xs"><span class="material-symbols-outlined text-primary text-[16px] shrink-0 mt-0.5">arrow_right</span><span>Prerequisite boost: unlocks Electrostatics &amp; Capacitance.</span></li></ul>
+</div>
+<!-- Quick Action Buttons -->
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+<button class="flex-1 min-w-[120px] bg-primary text-on-primary rounded-lg px-space-md py-space-sm font-label-lg text-label-lg flex items-center justify-center gap-space-xs shadow-sm active:scale-[0.98] transition-transform" id="btn-hero-start" type="button">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+<span>Start</span>
+</button>
+<button class="flex-1 min-w-[140px] bg-secondary-container text-on-secondary-container rounded-lg px-space-md py-space-sm font-label-lg text-label-lg flex items-center justify-center gap-space-xs active:scale-[0.98] transition-transform" id="btn-hero-theory" type="button">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Mark Theory Done</span>
+</button>
+<button class="w-full bg-surface-container text-on-surface rounded-lg px-space-md py-space-sm font-label-md text-label-md flex items-center justify-center gap-space-xs active:scale-[0.98] transition-transform" id="btn-hero-mistake" type="button">
+<span class="material-symbols-outlined text-[18px] text-error">bug_report</span>
+<span>Log Mock Mistake</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Next 5 Queue -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">queue_music</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Next 5 Queue</h3>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="queue-time-hint">Fits 2 hr plan</span>
+</div>
+<div class="flex flex-col gap-space-sm" id="next-queue-list">
+<button class="queue-item w-full text-left bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm active:scale-[0.99] transition-transform" data-id="goc" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="font-mono-sm text-mono-sm text-on-surface-variant w-5 shrink-0">#2</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">General Organic Chemistry</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Chemistry</span>
+<span class="font-label-sm text-label-sm bg-secondary-container text-on-secondary-container px-space-xs rounded-full">Std ROI</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Theory Done</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="font-mono-md text-mono-md bg-primary-fixed text-on-primary-fixed-variant px-space-sm py-1 rounded-lg">99</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+</div>
+</button>
+<button class="queue-item w-full text-left bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm active:scale-[0.99] transition-transform" data-id="modern" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="font-mono-sm text-mono-sm text-on-surface-variant w-5 shrink-0">#3</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Modern Physics &amp; Atoms</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Physics</span>
+<span class="font-label-sm text-label-sm bg-secondary-container text-on-secondary-container px-space-xs rounded-full">High ROI</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Not Started</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="font-mono-md text-mono-md bg-primary-fixed text-on-primary-fixed-variant px-space-sm py-1 rounded-lg">99</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+</div>
+</button>
+<button class="queue-item w-full text-left bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm active:scale-[0.99] transition-transform" data-id="chem_bond" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="font-mono-sm text-mono-sm text-on-surface-variant w-5 shrink-0">#4</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Chemical Bonding</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Chemistry</span>
+<span class="font-label-sm text-label-sm bg-secondary-container text-on-secondary-container px-space-xs rounded-full">Std ROI</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Not Started</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="font-mono-md text-mono-md bg-primary-fixed text-on-primary-fixed-variant px-space-sm py-1 rounded-lg">99</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+</div>
+</button>
+<button class="queue-item w-full text-left bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm active:scale-[0.99] transition-transform" data-id="calc_def" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="font-mono-sm text-mono-sm text-on-surface-variant w-5 shrink-0">#5</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Definite Integration</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Maths</span>
+<span class="font-label-sm text-label-sm bg-secondary-container text-on-secondary-container px-space-xs rounded-full">Std ROI</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Theory Done</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="font-mono-md text-mono-md bg-primary-fixed text-on-primary-fixed-variant px-space-sm py-1 rounded-lg">88</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+</div>
+</button>
+<button class="queue-item w-full text-left bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm active:scale-[0.99] transition-transform" data-id="coord" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="font-mono-sm text-mono-sm text-on-surface-variant w-5 shrink-0">#6</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Coordination Compounds</span>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Chemistry</span>
+<span class="font-label-sm text-label-sm bg-secondary-container text-on-secondary-container px-space-xs rounded-full">High ROI</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Not Started</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="font-mono-md text-mono-md bg-primary-fixed text-on-primary-fixed-variant px-space-sm py-1 rounded-lg">76</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+</div>
+</button>
+</div>
+</section>
+<!-- Toast Feedback -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden bg-inverse-surface text-inverse-on-surface px-space-md py-space-sm rounded-full shadow-lg font-label-md text-label-md flex items-center gap-space-xs whitespace-nowrap" id="autopilot-toast">
+<span class="material-symbols-outlined text-[16px] text-secondary-fixed">check_circle</span>
+<span id="autopilot-toast-msg">Updated!</span>
+</div>
+<!-- Chapter Detail Modal -->
+<div class="fixed inset-0 z-50 hidden bg-on-surface/40 backdrop-blur-sm flex items-end sm:items-center justify-center p-space-md" id="chapter-detail-modal">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-xl p-space-md shadow-xl flex flex-col gap-space-md max-h-[751px] overflow-y-auto">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-space-xs min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed-variant px-space-sm py-0.5 rounded-full" id="modal-subject">Subject</span>
+<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-space-sm py-0.5 rounded-full" id="modal-class">Class</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface" id="modal-title">Chapter Title</h3>
+</div>
+<button class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant" id="close-detail-modal" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="grid grid-cols-3 gap-space-sm bg-surface-container-low rounded-xl p-space-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Priority</span>
+<span class="font-mono-md text-mono-md text-primary" id="modal-score">90</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Est. Effort</span>
+<span class="font-mono-md text-mono-md text-on-surface" id="modal-effort">4 hrs</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">NCERT</span>
+<span class="font-mono-md text-mono-md text-on-surface" id="modal-ncert">High</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Syllabus Status</span>
+<div class="grid grid-cols-3 gap-space-xs" id="modal-status-group">
+<button class="modal-status-btn py-space-sm rounded-lg font-label-md text-label-md bg-surface-container text-on-surface-variant" data-status="Not Started" type="button">Not Started</button>
+<button class="modal-status-btn py-space-sm rounded-lg font-label-md text-label-md bg-surface-container text-on-surface-variant" data-status="Theory Done" type="button">Theory Done</button>
+<button class="modal-status-btn py-space-sm rounded-lg font-label-md text-label-md bg-surface-container text-on-surface-variant" data-status="Mastered" type="button">Mastered</button>
+</div>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low rounded-xl p-space-sm">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">PYQs Solved</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Last 5 years JEE Main</span>
+</div>
+<button class="px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant" id="modal-pyq-toggle" type="button">
+          Pending
+        </button>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Prerequisites</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="modal-prereqs">None</p>
+</div>
+</div>
+</div>
+<!-- Cloud Sync Modal -->
+<div class="fixed inset-0 z-50 hidden bg-on-surface/40 backdrop-blur-sm flex items-end sm:items-center justify-center p-space-md" id="cloud-sync-modal">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-xl p-space-md shadow-xl flex flex-col gap-space-md max-h-[751px] overflow-y-auto">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">cloud_sync</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Cloud Sync &amp; Backup</h3>
+</div>
+<button class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant" id="close-sync-modal" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Google Sheets Sync -->
+<div class="flex flex-col gap-space-xs bg-surface-container-low rounded-xl p-space-sm">
+<span class="font-label-md text-label-md text-on-surface">Google Sheets Sync (Apps Script)</span>
+<input class="w-full rounded-lg bg-surface-container-lowest px-space-sm py-space-sm font-mono-sm text-mono-sm text-on-surface focus:outline-none" id="sync-url-input" placeholder="https://script.google.com/macros/s/.../exec" type="url"/>
+<div class="flex items-center gap-space-xs pt-1">
+<button class="flex-1 bg-primary text-on-primary rounded-lg py-space-sm font-label-md text-label-md" id="btn-sync-push" type="button">Push to Sheet</button>
+<button class="flex-1 bg-surface-container text-on-surface rounded-lg py-space-sm font-label-md text-label-md" id="btn-sync-pull" type="button">Pull from Sheet</button>
+</div>
+<details class="pt-1">
+<summary class="font-label-sm text-label-sm text-primary cursor-pointer">10-Line Apps Script Guide</summary>
+<div class="mt-space-xs bg-surface-container-lowest rounded-lg p-space-sm flex flex-col gap-space-xs">
+<pre class="font-mono-sm text-mono-sm text-on-surface-variant overflow-x-auto whitespace-pre-wrap" id="apps-script-code">function doGet(){return ContentService.createTextOutput(PropertiesService.getScriptProperties().getProperty('jee')||'{}');}
+function doPost(e){PropertiesService.getScriptProperties().setProperty('jee',e.postData.contents);return ContentService.createTextOutput('OK');}</pre>
+<button class="self-end px-space-sm py-1 rounded-lg bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm" id="btn-copy-script" type="button">Copy Script</button>
+</div>
+</details>
+</div>
+<!-- 1-Click Base64 Sync Code -->
+<div class="flex flex-col gap-space-xs bg-surface-container-low rounded-xl p-space-sm">
+<span class="font-label-md text-label-md text-on-surface">1-Click Base64 Sync Code</span>
+<div class="flex items-center gap-space-xs">
+<button class="flex-1 bg-secondary-container text-on-secondary-container rounded-lg py-space-sm font-label-md text-label-md" id="btn-copy-b64" type="button">Copy Sync Code</button>
+<button class="flex-1 bg-surface-container text-on-surface rounded-lg py-space-sm font-label-md text-label-md" id="btn-restore-b64" type="button">Restore Code</button>
+</div>
+<input class="hidden w-full rounded-lg bg-surface-container-lowest px-space-sm py-space-sm font-mono-sm text-mono-sm text-on-surface focus:outline-none" id="b64-restore-input" placeholder="Paste base64 sync code here..." type="text"/>
+</div>
+<!-- JSON Export / Import -->
+<div class="flex items-center gap-space-xs">
+<button class="flex-1 bg-surface-container text-on-surface rounded-lg py-space-sm font-label-md text-label-md" id="btn-export-json" type="button">Export JSON</button>
+<label class="flex-1 bg-surface-container text-on-surface rounded-lg py-space-sm font-label-md text-label-md text-center cursor-pointer">
+          Import JSON
+          <input accept="application/json" class="hidden" id="input-import-json" type="file"/>
+</label>
+</div>
+<!-- Reset Confirmation -->
+<button class="w-full bg-error-container text-on-error-container rounded-lg py-space-sm font-label-md text-label-md" id="btn-open-reset" type="button">Reset All Progress</button>
+</div>
+</div>
+<!-- In-Page Reset Confirmation Modal -->
+<div class="fixed inset-0 z-50 hidden bg-on-surface/50 backdrop-blur-sm flex items-center justify-center p-space-md" id="reset-confirm-modal">
+<div class="w-full max-w-sm bg-surface-container-lowest rounded-xl p-space-md shadow-xl flex flex-col gap-space-md">
+<div class="flex items-center gap-space-sm text-error">
+<span class="material-symbols-outlined text-[24px]">delete_forever</span>
+<h3 class="font-headline-sm text-headline-sm">Reset All Progress?</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">This will clear all chapter statuses, PYQ flags, and logged mock mistakes. This action cannot be undone.</p>
+<div class="flex items-center gap-space-sm">
+<button class="flex-1 bg-surface-container text-on-surface rounded-lg py-space-sm font-label-md text-label-md" id="btn-cancel-reset" type="button">Cancel</button>
+<button class="flex-1 bg-error text-on-error rounded-lg py-space-sm font-label-md text-label-md" id="btn-confirm-reset" type="button">Yes, Reset</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+(() => {
+  const STORAGE_KEY = 'jee_autopilot_state_v1';
+  const THEME_KEY = 'jee_autopilot_theme';
+  const DEFAULT_SYNC_URL = '';
+  let storageBlocked = false;
+
+  const safeStorage = {
+    get(key) {
+      try { return localStorage.getItem(key); } catch (e) { storageBlocked = true; return null; }
+    },
+    set(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) { storageBlocked = true; }
+    }
+  };
+
+  const defaultChapters = [
+    { id: 'electro', name: 'Electrostatics & Capacitance', subject: 'Physics', cls: 'Class 12', weightage: 6.8, effort: 5, ncert: 'Medium', status: 'Not Started', pyqsDone: false, prereqs: ['vectors'], mistakes: 0 },
+    { id: 'vectors', name: 'Vectors & 3D Geometry', subject: 'Maths', cls: 'Class 12', weightage: 7.5, effort: 4, ncert: 'Low', status: 'Not Started', pyqsDone: false, prereqs: [], mistakes: 0 },
+    { id: 'goc', name: 'General Organic Chemistry', subject: 'Chemistry', cls: 'Class 11', weightage: 6.2, effort: 4, ncert: 'High', status: 'Theory Done', pyqsDone: false, prereqs: [], mistakes: 1 },
+    { id: 'modern', name: 'Modern Physics & Atoms', subject: 'Physics', cls: 'Class 12', weightage: 7.2, effort: 3, ncert: 'High', status: 'Not Started', pyqsDone: false, prereqs: [], mistakes: 0 },
+    { id: 'coord', name: 'Coordination Compounds', subject: 'Chemistry', cls: 'Class 12', weightage: 5.8, effort: 3, ncert: 'High', status: 'Not Started', pyqsDone: false, prereqs: ['chem_bond'], mistakes: 0 },
+    { id: 'chem_bond', name: 'Chemical Bonding', subject: 'Chemistry', cls: 'Class 11', weightage: 6.5, effort: 4, ncert: 'High', status: 'Not Started', pyqsDone: false, prereqs: [], mistakes: 0 },
+    { id: 'calc_def', name: 'Definite Integration', subject: 'Maths', cls: 'Class 12', weightage: 5.5, effort: 5, ncert: 'Low', status: 'Theory Done', pyqsDone: false, prereqs: [], mistakes: 2 },
+    { id: 'thermo', name: 'Thermodynamics & KTG', subject: 'Physics', cls: 'Class 11', weightage: 6.0, effort: 4, ncert: 'Medium', status: 'Mastered', pyqsDone: true, prereqs: [], mistakes: 0 }
+  ];
+
+  let state = {
+    mode: 'full',
+    hours: 2,
+    theme: 'light',
+    syncUrl: DEFAULT_SYNC_URL,
+    chapters: JSON.parse(JSON.stringify(defaultChapters))
+  };
+
+  const saved = safeStorage.get(STORAGE_KEY);
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (parsed && Array.isArray(parsed.chapters)) state = { ...state, ...parsed };
+    } catch (e) {}
+  } else {
+    safeStorage.set(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  const savedTheme = safeStorage.get(THEME_KEY);
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    state.theme = savedTheme;
+  }
+
+  if (storageBlocked) {
+    document.getElementById('storage-warning-banner').classList.remove('hidden');
+  }
+
+  function saveState() {
+    safeStorage.set(STORAGE_KEY, JSON.stringify(state));
+    if (storageBlocked) document.getElementById('storage-warning-banner').classList.remove('hidden');
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('autopilot-toast');
+    document.getElementById('autopilot-toast-msg').textContent = msg;
+    toast.classList.remove('hidden');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toast.classList.add('hidden'), 2400);
+  }
+
+  function calcPriority(ch) {
+    const map = Object.fromEntries(state.chapters.map(c => [c.id, c]));
+    let score = ch.weightage * 7.5;
+
+    if (ch.status === 'Not Started') score += 18;
+    else if (ch.status === 'Theory Done') score += 10;
+    else score -= 35;
+
+    if (!ch.pyqsDone) score += 12;
+    else score -= 10;
+
+    const roi = ch.weightage / ch.effort;
+    score += roi * 8;
+
+    if (ch.ncert === 'High') {
+      score += state.mode === 'crash' ? 14 : state.mode === 'sprint' ? 9 : 5;
+    }
+
+    if (state.mode === 'crash' && ch.effort <= 3) score += 10;
+    if (state.mode === 'sprint' && ch.status === 'Theory Done') score += 8;
+
+    const unfinishedPrereqs = ch.prereqs.filter(pid => map[pid] && map[pid].status === 'Not Started');
+    if (unfinishedPrereqs.length > 0) score -= 22;
+
+    const unlocksOthers = state.chapters.some(other => other.prereqs.includes(ch.id) && other.status !== 'Mastered');
+    if (unlocksOthers && ch.status === 'Not Started') score += 16;
+
+    score += Math.min(ch.mistakes * 4, 12);
+
+    if (state.hours === 1 && ch.effort > 4) score -= 6;
+    if (state.hours === 4 && ch.effort >= 4) score += 4;
+
+    return Math.max(10, Math.min(99, Math.round(score)));
+  }
+
+  function getReasons(ch) {
+    const map = Object.fromEntries(state.chapters.map(c => [c.id, c]));
+    const reasons = [];
+    reasons.push(`High exam yield: ${ch.weightage}% weightage (~${(ch.weightage / 3).toFixed(1)} Qs/shift).`);
+    if (ch.status === 'Not Started') reasons.push('Unstarted chapter with strong score-boosting potential.');
+    else if (ch.status === 'Theory Done') reasons.push('Theory complete — solve PYQs now to lock in marks.');
+    if (ch.ncert === 'High') reasons.push('High NCERT reliance: fast, predictable questions.');
+    const unlocks = state.chapters.filter(o => o.prereqs.includes(ch.id) && o.status !== 'Mastered');
+    if (unlocks.length) reasons.push(`Prerequisite boost: unlocks ${unlocks.map(u => u.name).join(', ')}.`);
+    if (ch.mistakes > 0) reasons.push(`${ch.mistakes} logged mock mistake(s) need targeted review.`);
+    return reasons.slice(0, 3);
+  }
+
+  let activeModalChapterId = null;
+
+  function render() {
+    const ranked = state.chapters
+      .map(ch => ({ ...ch, score: calcPriority(ch), roiVal: ch.weightage / ch.effort }))
+      .sort((a, b) => b.score - a.score);
+
+    const hero = ranked[0];
+    document.getElementById('hero-subject-tag').textContent = hero.subject;
+    document.getElementById('hero-class-tag').textContent = hero.cls;
+    document.getElementById('hero-chapter-title').textContent = hero.name;
+    document.getElementById('hero-score').textContent = hero.score;
+    document.getElementById('hero-questions').textContent = `${(hero.weightage / 3).toFixed(1)} Qs`;
+    document.getElementById('hero-weightage').textContent = `${hero.weightage}%`;
+    document.getElementById('hero-roi').textContent = hero.roiVal >= 1.8 ? 'High ROI' : 'Med ROI';
+
+    const reasonsEl = document.getElementById('hero-reasons');
+    reasonsEl.innerHTML = getReasons(hero).map(r => `<li class="flex items-start gap-space-xs"><span class="material-symbols-outlined text-primary text-[16px] shrink-0 mt-0.5">arrow_right</span><span>${r}</span></li>`).join('');
+
+    document.getElementById('btn-hero-start').onclick = () => showToast(`Started ${hero.name} (${state.hours}h focus)`);
+    document.getElementById('btn-hero-theory').onclick = () => {
+      const target = state.chapters.find(c => c.id === hero.id);
+      target.status = target.status === 'Theory Done' ? 'Mastered' : 'Theory Done';
+      saveState();
+      render();
+      showToast(`${target.name} marked ${target.status}`);
+    };
+    document.getElementById('btn-hero-mistake').onclick = () => {
+      const target = state.chapters.find(c => c.id === hero.id);
+      target.mistakes += 1;
+      saveState();
+      render();
+      showToast(`Logged mock mistake for ${target.name}`);
+    };
+
+    document.getElementById('queue-time-hint').textContent = `Fits ${state.hours} hr plan`;
+    const queueEl = document.getElementById('next-queue-list');
+    queueEl.innerHTML = ranked.slice(1, 6).map((ch, idx) => `
+      <button type="button" data-id="${ch.id}" class="queue-item w-full text-left bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm active:scale-[0.99] transition-transform">
+        <div class="flex items-center gap-space-sm min-w-0">
+          <span class="font-mono-sm text-mono-sm text-on-surface-variant w-5 shrink-0">#${idx + 2}</span>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label-lg text-label-lg text-on-surface truncate">${ch.name}</span>
+            <div class="flex items-center gap-space-xs mt-0.5">
+              <span class="font-label-sm text-label-sm text-on-surface-variant">${ch.subject}</span>
+              <span class="font-label-sm text-label-sm bg-secondary-container text-on-secondary-container px-space-xs rounded-full">${ch.roiVal >= 1.8 ? 'High ROI' : 'Std ROI'}</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant">${ch.status}</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-space-xs shrink-0">
+          <span class="font-mono-md text-mono-md bg-primary-fixed text-on-primary-fixed-variant px-space-sm py-1 rounded-lg">${ch.score}</span>
+          <span class="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+        </div>
+      </button>
+    `).join('');
+
+    queueEl.querySelectorAll('.queue-item').forEach(btn => {
+      btn.addEventListener('click', () => openDetailModal(btn.dataset.id));
+    });
+
+    document.querySelectorAll('.exam-mode-btn').forEach(btn => {
+      const active = btn.dataset.mode === state.mode;
+      btn.className = `exam-mode-btn shrink-0 px-space-md py-space-sm rounded-full font-label-md text-label-md transition-all ${active ? 'bg-primary text-on-primary shadow-sm' : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container'}`;
+    });
+
+    document.querySelectorAll('.time-btn').forEach(btn => {
+      const active = Number(btn.dataset.hours) === state.hours;
+      btn.className = `time-btn px-space-sm py-1 rounded-lg font-mono-sm text-mono-sm transition-all ${active ? 'bg-primary text-on-primary shadow-sm' : 'bg-surface-container-lowest text-on-surface-variant'}`;
+    });
+  }
+
+  function openDetailModal(id) {
+    activeModalChapterId = id;
+    const ch = state.chapters.find(c => c.id === id);
+    if (!ch) return;
+    document.getElementById('modal-subject').textContent = ch.subject;
+    document.getElementById('modal-class').textContent = ch.cls;
+    document.getElementById('modal-title').textContent = ch.name;
+    document.getElementById('modal-score').textContent = calcPriority(ch);
+    document.getElementById('modal-effort').textContent = `${ch.effort} hrs`;
+    document.getElementById('modal-ncert').textContent = ch.ncert;
+
+    const map = Object.fromEntries(state.chapters.map(c => [c.id, c]));
+    document.getElementById('modal-prereqs').textContent = ch.prereqs.length
+      ? ch.prereqs.map(p => `${map[p]?.name || p} (${map[p]?.status || 'Unknown'})`).join(', ')
+      : 'No prerequisites required.';
+
+    document.querySelectorAll('.modal-status-btn').forEach(btn => {
+      const active = btn.dataset.status === ch.status;
+      btn.className = `modal-status-btn py-space-sm rounded-lg font-label-md text-label-md ${active ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant'}`;
+    });
+
+    const pyqBtn = document.getElementById('modal-pyq-toggle');
+    pyqBtn.textContent = ch.pyqsDone ? 'Solved' : 'Pending';
+    pyqBtn.className = `px-space-md py-space-xs rounded-full font-label-md text-label-md ${ch.pyqsDone ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container text-on-surface-variant'}`;
+
+    document.getElementById('chapter-detail-modal').classList.remove('hidden');
+  }
+
+  document.getElementById('close-detail-modal').addEventListener('click', () => {
+    document.getElementById('chapter-detail-modal').classList.add('hidden');
+  });
+
+  document.querySelectorAll('.modal-status-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const ch = state.chapters.find(c => c.id === activeModalChapterId);
+      if (!ch) return;
+      ch.status = btn.dataset.status;
+      saveState();
+      render();
+      openDetailModal(ch.id);
+    });
+  });
+
+  document.getElementById('modal-pyq-toggle').addEventListener('click', () => {
+    const ch = state.chapters.find(c => c.id === activeModalChapterId);
+    if (!ch) return;
+    ch.pyqsDone = !ch.pyqsDone;
+    saveState();
+    render();
+    openDetailModal(ch.id);
+  });
+
+  document.querySelectorAll('.exam-mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.mode = btn.dataset.mode;
+      saveState();
+      render();
+    });
+  });
+
+  document.querySelectorAll('.time-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.hours = Number(btn.dataset.hours);
+      saveState();
+      render();
+    });
+  });
+
+  // Theme Toggle wiring
+  function applyTheme(t) {
+    document.documentElement.classList.toggle('dark', t === 'dark');
+  }
+  applyTheme(state.theme);
+  const themeBtn = document.getElementById('theme-toggle-btn');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(state.theme);
+      safeStorage.set(THEME_KEY, state.theme);
+      saveState();
+      showToast(`${state.theme === 'dark' ? 'Dark' : 'Light'} mode enabled`);
+    });
+  }
+
+  // Cloud Sync Modal wiring
+  const syncModal = document.getElementById('cloud-sync-modal');
+  const syncBtn = document.querySelector('button[aria-label="Cloud Sync"]');
+  if (syncBtn) {
+    syncBtn.addEventListener('click', () => {
+      document.getElementById('sync-url-input').value = state.syncUrl || '';
+      syncModal.classList.remove('hidden');
+    });
+  }
+  document.getElementById('close-sync-modal').addEventListener('click', () => syncModal.classList.add('hidden'));
+
+  document.getElementById('btn-sync-push').addEventListener('click', async () => {
+    const url = document.getElementById('sync-url-input').value.trim();
+    state.syncUrl = url;
+    saveState();
+    if (!url) return showToast('Enter Apps Script URL first');
+    try {
+      await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(state) });
+      showToast('Pushed to Google Sheet');
+    } catch (e) { showToast('Sync push failed'); }
+  });
+
+  document.getElementById('btn-sync-pull').addEventListener('click', async () => {
+    const url = document.getElementById('sync-url-input').value.trim();
+    state.syncUrl = url;
+    saveState();
+    if (!url) return showToast('Enter Apps Script URL first');
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data && Array.isArray(data.chapters)) {
+        state = { ...state, ...data };
+        saveState();
+        render();
+        showToast('Pulled from Google Sheet');
+      }
+    } catch (e) { showToast('Sync pull failed'); }
+  });
+
+  document.getElementById('btn-copy-script').addEventListener('click', () => {
+    navigator.clipboard?.writeText(document.getElementById('apps-script-code').textContent);
+    showToast('Apps Script copied');
+  });
+
+  document.getElementById('btn-copy-b64').addEventListener('click', () => {
+    const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+    navigator.clipboard?.writeText(code);
+    showToast('Base64 Sync Code copied');
+  });
+
+  document.getElementById('btn-restore-b64').addEventListener('click', () => {
+    const input = document.getElementById('b64-restore-input');
+    if (input.classList.contains('hidden')) {
+      input.classList.remove('hidden');
+      input.focus();
+      return;
+    }
+    try {
+      const decoded = JSON.parse(decodeURIComponent(escape(atob(input.value.trim()))));
+      if (decoded && Array.isArray(decoded.chapters)) {
+        state = { ...state, ...decoded };
+        saveState();
+        render();
+        input.classList.add('hidden');
+        input.value = '';
+        showToast('Progress restored from code');
+      }
+    } catch (e) { showToast('Invalid Sync Code'); }
+  });
+
+  document.getElementById('btn-export-json').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'jee-autopilot-backup.json';
+    a.click();
+    showToast('JSON exported');
+  });
+
+  document.getElementById('input-import-json').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (parsed && Array.isArray(parsed.chapters)) {
+          state = { ...state, ...parsed };
+          saveState();
+          render();
+          showToast('JSON imported');
+        }
+      } catch (err) { showToast('Invalid JSON file'); }
+    };
+    reader.readAsText(file);
+  });
+
+  // Reset Confirmation
+  const resetModal = document.getElementById('reset-confirm-modal');
+  document.getElementById('btn-open-reset').addEventListener('click', () => resetModal.classList.remove('hidden'));
+  document.getElementById('btn-cancel-reset').addEventListener('click', () => resetModal.classList.add('hidden'));
+  document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+    state.chapters = JSON.parse(JSON.stringify(defaultChapters));
+    saveState();
+    render();
+    resetModal.classList.add('hidden');
+    syncModal.classList.add('hidden');
+    showToast('All progress reset');
+  });
+
+  render();
+})();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/80 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-semibold"><div class="flex justify-around items-center h-16 px-space-sm"><a aria-current="page" class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-space-xs transition-colors text-primary font-semibold" data-path="autopilot" href="#"><span class="material-symbols-outlined text-[22px]">auto_awesome</span><span class="font-label-sm text-label-sm">Autopilot</span></a><a class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="lookup" href="#"><span class="material-symbols-outlined text-[22px]">search</span><span class="font-label-sm text-label-sm">Lookup</span></a><a class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="revision-radar" href="#"><span class="material-symbols-outlined text-[22px]">radar</span><span class="font-label-sm text-label-sm">Revision</span></a><a class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="syllabus-tracker" href="#"><span class="material-symbols-outlined text-[22px]">checklist</span><span class="font-label-sm text-label-sm">Syllabus</span></a></div></nav>
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>

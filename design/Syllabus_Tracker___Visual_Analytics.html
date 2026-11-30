@@ -1,0 +1,678 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><title>JEE Autopilot</title><script>(function(){try{const t=localStorage.getItem('jee_autopilot_theme');if(t==='dark'){document.documentElement.classList.add('dark');}else if(t==='light'){document.documentElement.classList.remove('dark');}}catch(e){}})();</script><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+html.dark body,html.dark main{background-color:#031427!important;color:#f8f9ff!important;}
+html.dark header,html.dark nav{background-color:rgba(3,20,39,0.85)!important;color:#f8f9ff!important;}
+html.dark .bg-surface{background-color:#031427!important;}
+html.dark .bg-surface-container-lowest{background-color:#0b1c30!important;}
+html.dark .bg-surface-container-low{background-color:#102034!important;}
+html.dark .bg-surface-container{background-color:#1b2b3f!important;}
+html.dark .text-on-surface{color:#f8f9ff!important;}
+html.dark .text-on-surface-variant{color:#c7c4d8!important;}
+html.dark select option{background-color:#0b1c30;color:#f8f9ff;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"inverse-primary":"#c3c0ff","secondary-fixed":"#6ffbbe","tertiary":"#684000","background":"#f8f9ff","outline":"#777587","surface-dim":"#cbdbf5","error-container":"#ffdad6","secondary-fixed-dim":"#4edea3","on-background":"#0b1c30","on-primary-fixed":"#0f0069","inverse-on-surface":"#eaf1ff","on-error":"#ffffff","primary-fixed-dim":"#c3c0ff","surface-bright":"#f8f9ff","on-primary-fixed-variant":"#3323cc","secondary":"#006c49","surface-container-high":"#dce9ff","on-surface":"#0b1c30","error":"#ba1a1a","primary-fixed":"#e2dfff","on-secondary-container":"#00714d","on-tertiary-container":"#ffd4a4","outline-variant":"#c7c4d8","surface-container-low":"#eff4ff","on-surface-variant":"#464555","on-secondary-fixed":"#002113","surface-tint":"#4d44e3","surface-container-highest":"#d3e4fe","surface-container-lowest":"#ffffff","primary-container":"#4f46e5","tertiary-fixed":"#ffddb8","on-error-container":"#93000a","on-tertiary-fixed-variant":"#653e00","on-primary":"#ffffff","surface":"#f8f9ff","tertiary-container":"#885500","surface-container":"#e5eeff","on-primary-container":"#dad7ff","on-tertiary":"#ffffff","surface-variant":"#d3e4fe","tertiary-fixed-dim":"#ffb95f","on-secondary":"#ffffff","on-secondary-fixed-variant":"#005236","secondary-container":"#6cf8bb","on-tertiary-fixed":"#2a1700","inverse-surface":"#213145","primary":"#3525cd"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xs":"0.25rem","space-sm":"0.5rem","space-xl":"2rem","margin":"1.5rem","gutter":"1rem","space-md":"1rem","space-lg":"1.5rem"},"fontFamily":{"headline-sm":["Inter"],"headline-lg":["Inter"],"headline-md":["Inter"],"label-md":["Inter"],"body-md":["Inter"],"headline-lg-mobile":["Inter"],"mono-lg":["JetBrains Mono"],"body-sm":["Inter"],"mono-sm":["JetBrains Mono"],"mono-md":["JetBrains Mono"],"body-lg":["Inter"],"label-sm":["Inter"],"label-lg":["Inter"]},"fontSize":{"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-lg-mobile":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"700"}],"mono-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"mono-sm":["12px",{"lineHeight":"16px","fontWeight":"500"}],"mono-md":["14px",{"lineHeight":"20px","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"500"}]}}}};</script></head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">bolt</span></div><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface truncate">JEE Autopilot</span><span class="font-label-sm text-label-sm text-on-primary-fixed-variant bg-primary-fixed px-space-xs rounded-full w-fit uppercase">Exam Mode</span></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Dark All" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm hover:opacity-90 transition-opacity shrink-0" id="theme-toggle-btn" type="button"><span class="material-symbols-outlined text-[16px]" id="theme-toggle-icon">light_mode</span><span id="theme-toggle-label">Light</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full px-margin pt-16 pb-24 bg-surface flex-1"><div class="flex flex-col w-full gap-space-md">
+<div class="flex items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex flex-col min-w-0">
+<h1 class="font-headline-sm text-headline-sm text-on-surface truncate">Syllabus Tracker</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">3-Subject Mastery &amp; PYQ Readiness</p>
+</div>
+<span class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm shrink-0" id="autopilot-status-pill"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">bolt</span><span>Push Focus</span></span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm w-full">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Completion</span>
+<span class="material-symbols-outlined text-[18px] text-primary">pie_chart</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-mono-lg text-mono-lg text-on-surface" id="kpi-completion">54%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-300" id="kpi-completion-bar" style="width: 54%;"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Est. Marks</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">trending_up</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-mono-lg text-mono-lg text-on-surface" id="kpi-marks">172</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">/ 300</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Theory + PYQ weighted</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">PYQ Gap</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">warning</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-mono-lg text-mono-lg text-on-surface" id="kpi-pyq-gap">6</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">chapters</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pending PYQ practice</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Balance</span>
+<span class="material-symbols-outlined text-[18px] text-primary">balance</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-mono-lg text-mono-lg text-on-surface" id="kpi-balance">Balanced</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="kpi-balance-sub">59% / 53% / 53%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm w-full">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Subject Readiness</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Theory vs. PYQ Mastery (%)</span>
+</div>
+<span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">Live</span>
+</div>
+<div class="relative w-full h-52">
+<canvas height="260" id="readinessChart" style="display: block; box-sizing: border-box; height: 208px; width: 310.4px;" width="388"></canvas>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm w-full">
+<div class="flex items-center gap-space-xs overflow-x-auto pb-space-xs">
+<button class="subject-tab px-space-md py-space-xs rounded-full font-label-md text-label-md bg-primary text-on-primary transition-colors shrink-0" data-subject="All" type="button">All</button>
+<button class="subject-tab px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors shrink-0" data-subject="Physics" type="button">Physics</button>
+<button class="subject-tab px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors shrink-0" data-subject="Chemistry" type="button">Chemistry</button>
+<button class="subject-tab px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors shrink-0" data-subject="Mathematics" type="button">Mathematics</button>
+</div>
+<div class="flex items-center justify-between gap-space-sm bg-surface-container-low rounded-lg px-space-sm py-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sort by</span>
+<select class="bg-transparent font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer" id="sort-select">
+<option value="priority">Smart Priority</option>
+<option value="weightage">Weightage %</option>
+<option value="roi">ROI</option>
+<option value="difficulty">Difficulty</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm w-full" id="chapter-list">
+            <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+              <div class="flex items-start justify-between gap-space-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Physics</span>
+                  <span class="font-label-lg text-label-lg text-on-surface truncate">Modern Physics</span>
+                </div>
+                <div class="flex items-center gap-space-xs shrink-0">
+                  <span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-mono-sm text-mono-sm">P98</span>
+                  <span class="px-space-sm py-space-xs rounded-full bg-surface-container-low text-on-surface font-mono-sm text-mono-sm">9%</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-space-sm pt-space-xs">
+                <select data-id="4" class="status-select px-space-sm py-space-xs rounded-lg font-label-sm text-label-sm cursor-pointer focus:outline-none bg-secondary-container text-on-secondary-container">
+                  <option value="Not Started">Not Started</option>
+                  <option value="Theory Done">Theory Done</option>
+                  <option value="Mastered" selected="">Mastered</option>
+                </select>
+                <label class="inline-flex items-center gap-space-xs cursor-pointer select-none">
+                  <input type="checkbox" data-id="4" class="pyq-checkbox w-4 h-4 accent-primary rounded cursor-pointer" checked="">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">PYQ Solved</span>
+                </label>
+              </div>
+            </div>
+          
+            <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+              <div class="flex items-start justify-between gap-space-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Mathematics</span>
+                  <span class="font-label-lg text-label-lg text-on-surface truncate">Vectors &amp; 3D Geometry</span>
+                </div>
+                <div class="flex items-center gap-space-xs shrink-0">
+                  <span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-mono-sm text-mono-sm">P97</span>
+                  <span class="px-space-sm py-space-xs rounded-full bg-surface-container-low text-on-surface font-mono-sm text-mono-sm">9.2%</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-space-sm pt-space-xs">
+                <select data-id="11" class="status-select px-space-sm py-space-xs rounded-lg font-label-sm text-label-sm cursor-pointer focus:outline-none bg-primary-fixed text-on-primary-fixed">
+                  <option value="Not Started">Not Started</option>
+                  <option value="Theory Done" selected="">Theory Done</option>
+                  <option value="Mastered">Mastered</option>
+                </select>
+                <label class="inline-flex items-center gap-space-xs cursor-pointer select-none">
+                  <input type="checkbox" data-id="11" class="pyq-checkbox w-4 h-4 accent-primary rounded cursor-pointer" checked="">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">PYQ Solved</span>
+                </label>
+              </div>
+            </div>
+          
+            <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+              <div class="flex items-start justify-between gap-space-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Physics</span>
+                  <span class="font-label-lg text-label-lg text-on-surface truncate">Electrostatics &amp; Capacitance</span>
+                </div>
+                <div class="flex items-center gap-space-xs shrink-0">
+                  <span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-mono-sm text-mono-sm">P96</span>
+                  <span class="px-space-sm py-space-xs rounded-full bg-surface-container-low text-on-surface font-mono-sm text-mono-sm">8.5%</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-space-sm pt-space-xs">
+                <select data-id="1" class="status-select px-space-sm py-space-xs rounded-lg font-label-sm text-label-sm cursor-pointer focus:outline-none bg-secondary-container text-on-secondary-container">
+                  <option value="Not Started">Not Started</option>
+                  <option value="Theory Done">Theory Done</option>
+                  <option value="Mastered" selected="">Mastered</option>
+                </select>
+                <label class="inline-flex items-center gap-space-xs cursor-pointer select-none">
+                  <input type="checkbox" data-id="1" class="pyq-checkbox w-4 h-4 accent-primary rounded cursor-pointer" checked="">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">PYQ Solved</span>
+                </label>
+              </div>
+            </div>
+          
+            <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+              <div class="flex items-start justify-between gap-space-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Chemistry</span>
+                  <span class="font-label-lg text-label-lg text-on-surface truncate">Chemical Bonding</span>
+                </div>
+                <div class="flex items-center gap-space-xs shrink-0">
+                  <span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-mono-sm text-mono-sm">P95</span>
+                  <span class="px-space-sm py-space-xs rounded-full bg-surface-container-low text-on-surface font-mono-sm text-mono-sm">7.5%</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-space-sm pt-space-xs">
+                <select data-id="5" class="status-select px-space-sm py-space-xs rounded-lg font-label-sm text-label-sm cursor-pointer focus:outline-none bg-secondary-container text-on-secondary-container">
+                  <option value="Not Started">Not Started</option>
+                  <option value="Theory Done">Theory Done</option>
+                  <option value="Mastered" selected="">Mastered</option>
+                </select>
+                <label class="inline-flex items-center gap-space-xs cursor-pointer select-none">
+                  <input type="checkbox" data-id="5" class="pyq-checkbox w-4 h-4 accent-primary rounded cursor-pointer" checked="">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">PYQ Solved</span>
+                </label>
+              </div>
+            </div>
+          
+            <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+              <div class="flex items-start justify-between gap-space-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Physics</span>
+                  <span class="font-label-lg text-label-lg text-on-surface truncate">Current Electricity</span>
+                </div>
+                <div class="flex items-center gap-space-xs shrink-0">
+                  <span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-mono-sm text-mono-sm">P94</span>
+                  <span class="px-space-sm py-space-xs rounded-full bg-surface-container-low text-on-surface font-mono-sm text-mono-sm">7.2%</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-space-sm pt-space-xs">
+                <select data-id="2" class="status-select px-space-sm py-space-xs rounded-lg font-label-sm text-label-sm cursor-pointer focus:outline-none bg-primary-fixed text-on-primary-fixed">
+                  <option value="Not Started">Not Started</option>
+                  <option value="Theory Done" selected="">Theory Done</option>
+                  <option value="Mastered">Mastered</option>
+                </select>
+                <label class="inline-flex items-center gap-space-xs cursor-pointer select-none">
+                  <input type="checkbox" data-id="2" class="pyq-checkbox w-4 h-4 accent-primary rounded cursor-pointer">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">PYQ Solved</span>
+                </label>
+              </div>
+            </div>
+          
+            <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+              <div class="flex items-start justify-between gap-space-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Mathematics</span>
+                  <span class="font-label-lg text-label-lg text-on-surface truncate">Matrices &amp; Determinants</span>
+                </div>
+                <div class="flex items-center gap-space-xs shrink-0">
+                  <span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-mono-sm text-mono-sm">P94</span>
+                  <span class="px-space-sm py-space-xs rounded-full bg-surface-container-low text-on-surface font-mono-sm text-mono-sm">7%</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-space-sm pt-space-xs">
+                <select data-id="9" class="status-select px-space-sm py-space-xs rounded-lg font-label-sm text-label-sm cursor-pointer focus:outline-none bg-secondary-container text-on-secondary-container">
+                  <option value="Not Started">Not Started</option>
+                  <option value="Theory Done">Theory Done</option>
+                  <option value="Mastered" selected="">Mastered</option>
+                </select>
+                <label class="inline-flex items-center gap-space-xs cursor-pointer select-none">
+                  <input type="checkbox" data-id="9" class="pyq-checkbox w-4 h-4 accent-primary rounded cursor-pointer" checked="">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">PYQ Solved</span>
+                </label>
+              </div>
+            </div>
+          
+            <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+              <div class="flex items-start justify-between gap-space-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Chemistry</span>
+                  <span class="font-label-lg text-label-lg text-on-surface truncate">Coordination Compounds</span>
+                </div>
+                <div class="flex items-center gap-space-xs shrink-0">
+                  <span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-mono-sm text-mono-sm">P91</span>
+                  <span class="px-space-sm py-space-xs rounded-full bg-surface-container-low text-on-surface font-mono-sm text-mono-sm">6.5%</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-space-sm pt-space-xs">
+                <select data-id="6" class="status-select px-space-sm py-space-xs rounded-lg font-label-sm text-label-sm cursor-pointer focus:outline-none bg-primary-fixed text-on-primary-fixed">
+                  <option value="Not Started">Not Started</option>
+                  <option value="Theory Done" selected="">Theory Done</option>
+                  <option value="Mastered">Mastered</option>
+                </select>
+                <label class="inline-flex items-center gap-space-xs cursor-pointer select-none">
+                  <input type="checkbox" data-id="6" class="pyq-checkbox w-4 h-4 accent-primary rounded cursor-pointer" checked="">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">PYQ Solved</span>
+                </label>
+              </div>
+            </div>
+          
+            <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+              <div class="flex items-start justify-between gap-space-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Chemistry</span>
+                  <span class="font-label-lg text-label-lg text-on-surface truncate">Aldehydes, Ketones &amp; Acids</span>
+                </div>
+                <div class="flex items-center gap-space-xs shrink-0">
+                  <span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-mono-sm text-mono-sm">P90</span>
+                  <span class="px-space-sm py-space-xs rounded-full bg-surface-container-low text-on-surface font-mono-sm text-mono-sm">8%</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-space-sm pt-space-xs">
+                <select data-id="8" class="status-select px-space-sm py-space-xs rounded-lg font-label-sm text-label-sm cursor-pointer focus:outline-none bg-surface-container text-on-surface-variant">
+                  <option value="Not Started" selected="">Not Started</option>
+                  <option value="Theory Done">Theory Done</option>
+                  <option value="Mastered">Mastered</option>
+                </select>
+                <label class="inline-flex items-center gap-space-xs cursor-pointer select-none">
+                  <input type="checkbox" data-id="8" class="pyq-checkbox w-4 h-4 accent-primary rounded cursor-pointer">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">PYQ Solved</span>
+                </label>
+              </div>
+            </div>
+          
+            <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+              <div class="flex items-start justify-between gap-space-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Mathematics</span>
+                  <span class="font-label-lg text-label-lg text-on-surface truncate">Definite Integration</span>
+                </div>
+                <div class="flex items-center gap-space-xs shrink-0">
+                  <span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-mono-sm text-mono-sm">P89</span>
+                  <span class="px-space-sm py-space-xs rounded-full bg-surface-container-low text-on-surface font-mono-sm text-mono-sm">7.8%</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-space-sm pt-space-xs">
+                <select data-id="10" class="status-select px-space-sm py-space-xs rounded-lg font-label-sm text-label-sm cursor-pointer focus:outline-none bg-primary-fixed text-on-primary-fixed">
+                  <option value="Not Started">Not Started</option>
+                  <option value="Theory Done" selected="">Theory Done</option>
+                  <option value="Mastered">Mastered</option>
+                </select>
+                <label class="inline-flex items-center gap-space-xs cursor-pointer select-none">
+                  <input type="checkbox" data-id="10" class="pyq-checkbox w-4 h-4 accent-primary rounded cursor-pointer">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">PYQ Solved</span>
+                </label>
+              </div>
+            </div>
+          
+            <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+              <div class="flex items-start justify-between gap-space-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Chemistry</span>
+                  <span class="font-label-lg text-label-lg text-on-surface truncate">Thermodynamics</span>
+                </div>
+                <div class="flex items-center gap-space-xs shrink-0">
+                  <span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-mono-sm text-mono-sm">P85</span>
+                  <span class="px-space-sm py-space-xs rounded-full bg-surface-container-low text-on-surface font-mono-sm text-mono-sm">6%</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-space-sm pt-space-xs">
+                <select data-id="7" class="status-select px-space-sm py-space-xs rounded-lg font-label-sm text-label-sm cursor-pointer focus:outline-none bg-primary-fixed text-on-primary-fixed">
+                  <option value="Not Started">Not Started</option>
+                  <option value="Theory Done" selected="">Theory Done</option>
+                  <option value="Mastered">Mastered</option>
+                </select>
+                <label class="inline-flex items-center gap-space-xs cursor-pointer select-none">
+                  <input type="checkbox" data-id="7" class="pyq-checkbox w-4 h-4 accent-primary rounded cursor-pointer">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">PYQ Solved</span>
+                </label>
+              </div>
+            </div>
+          
+            <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+              <div class="flex items-start justify-between gap-space-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Physics</span>
+                  <span class="font-label-lg text-label-lg text-on-surface truncate">Rotational Motion</span>
+                </div>
+                <div class="flex items-center gap-space-xs shrink-0">
+                  <span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-mono-sm text-mono-sm">P82</span>
+                  <span class="px-space-sm py-space-xs rounded-full bg-surface-container-low text-on-surface font-mono-sm text-mono-sm">6.8%</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-space-sm pt-space-xs">
+                <select data-id="3" class="status-select px-space-sm py-space-xs rounded-lg font-label-sm text-label-sm cursor-pointer focus:outline-none bg-surface-container text-on-surface-variant">
+                  <option value="Not Started" selected="">Not Started</option>
+                  <option value="Theory Done">Theory Done</option>
+                  <option value="Mastered">Mastered</option>
+                </select>
+                <label class="inline-flex items-center gap-space-xs cursor-pointer select-none">
+                  <input type="checkbox" data-id="3" class="pyq-checkbox w-4 h-4 accent-primary rounded cursor-pointer">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">PYQ Solved</span>
+                </label>
+              </div>
+            </div>
+          
+            <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+              <div class="flex items-start justify-between gap-space-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Mathematics</span>
+                  <span class="font-label-lg text-label-lg text-on-surface truncate">Conic Sections</span>
+                </div>
+                <div class="flex items-center gap-space-xs shrink-0">
+                  <span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-mono-sm text-mono-sm">P80</span>
+                  <span class="px-space-sm py-space-xs rounded-full bg-surface-container-low text-on-surface font-mono-sm text-mono-sm">6.5%</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-space-sm pt-space-xs">
+                <select data-id="12" class="status-select px-space-sm py-space-xs rounded-lg font-label-sm text-label-sm cursor-pointer focus:outline-none bg-surface-container text-on-surface-variant">
+                  <option value="Not Started" selected="">Not Started</option>
+                  <option value="Theory Done">Theory Done</option>
+                  <option value="Mastered">Mastered</option>
+                </select>
+                <label class="inline-flex items-center gap-space-xs cursor-pointer select-none">
+                  <input type="checkbox" data-id="12" class="pyq-checkbox w-4 h-4 accent-primary rounded cursor-pointer">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">PYQ Solved</span>
+                </label>
+              </div>
+            </div>
+          </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  (function () {
+    const chapters = [
+      { id: 1, name: "Electrostatics & Capacitance", subject: "Physics", weightage: 8.5, roi: 9.2, difficulty: 3, priority: 96, status: "Mastered", pyq: true },
+      { id: 2, name: "Current Electricity", subject: "Physics", weightage: 7.2, roi: 9.5, difficulty: 2, priority: 94, status: "Theory Done", pyq: false },
+      { id: 3, name: "Rotational Motion", subject: "Physics", weightage: 6.8, roi: 6.4, difficulty: 5, priority: 82, status: "Not Started", pyq: false },
+      { id: 4, name: "Modern Physics", subject: "Physics", weightage: 9.0, roi: 9.8, difficulty: 2, priority: 98, status: "Mastered", pyq: true },
+      { id: 5, name: "Chemical Bonding", subject: "Chemistry", weightage: 7.5, roi: 9.4, difficulty: 2, priority: 95, status: "Mastered", pyq: true },
+      { id: 6, name: "Coordination Compounds", subject: "Chemistry", weightage: 6.5, roi: 8.9, difficulty: 3, priority: 91, status: "Theory Done", pyq: true },
+      { id: 7, name: "Thermodynamics", subject: "Chemistry", weightage: 6.0, roi: 7.8, difficulty: 4, priority: 85, status: "Theory Done", pyq: false },
+      { id: 8, name: "Aldehydes, Ketones & Acids", subject: "Chemistry", weightage: 8.0, roi: 8.5, difficulty: 4, priority: 90, status: "Not Started", pyq: false },
+      { id: 9, name: "Matrices & Determinants", subject: "Mathematics", weightage: 7.0, roi: 9.3, difficulty: 2, priority: 94, status: "Mastered", pyq: true },
+      { id: 10, name: "Definite Integration", subject: "Mathematics", weightage: 7.8, roi: 8.1, difficulty: 4, priority: 89, status: "Theory Done", pyq: false },
+      { id: 11, name: "Vectors & 3D Geometry", subject: "Mathematics", weightage: 9.2, roi: 9.6, difficulty: 3, priority: 97, status: "Theory Done", pyq: true },
+      { id: 12, name: "Conic Sections", subject: "Mathematics", weightage: 6.5, roi: 7.2, difficulty: 5, priority: 80, status: "Not Started", pyq: false }
+    ];
+
+    let activeSubject = "All";
+    let activeSort = "priority";
+    let readinessChart = null;
+
+    function getThemeColors() {
+      const isDark = document.documentElement.classList.contains("dark");
+      return {
+        text: isDark ? "#eaf1ff" : "#0b1c30",
+        subtext: isDark ? "#c7c4d8" : "#464555",
+        grid: isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(11, 28, 48, 0.08)",
+        tooltipBg: isDark ? "#213145" : "#0b1c30",
+        tooltipText: "#ffffff",
+        theoryColor: "#4f46e5",
+        pyqColor: "#006c49"
+      };
+    }
+
+    function computeMetrics() {
+      const total = chapters.length;
+      let completedScore = 0;
+      let marksSecured = 0;
+      let pyqGap = 0;
+
+      const subjectStats = {
+        Physics: { total: 0, theory: 0, pyq: 0 },
+        Chemistry: { total: 0, theory: 0, pyq: 0 },
+        Mathematics: { total: 0, theory: 0, pyq: 0 }
+      };
+
+      const totalWeightage = chapters.reduce((acc, c) => acc + c.weightage, 0);
+
+      chapters.forEach((c) => {
+        const s = subjectStats[c.subject];
+        s.total += 1;
+
+        let theoryFactor = 0;
+        if (c.status === "Theory Done") {
+          theoryFactor = 0.6;
+          completedScore += 0.5;
+          s.theory += 0.6;
+        } else if (c.status === "Mastered") {
+          theoryFactor = 1.0;
+          completedScore += 1.0;
+          s.theory += 1.0;
+        }
+
+        const pyqFactor = c.pyq ? 1.0 : 0.0;
+        if (c.pyq) {
+          s.pyq += 1;
+        } else {
+          pyqGap += 1;
+        }
+
+        const chapterMastery = theoryFactor * 0.6 + pyqFactor * 0.4;
+        marksSecured += (c.weightage / totalWeightage) * 300 * chapterMastery;
+      });
+
+      const completionPct = Math.round((completedScore / total) * 100);
+      const roundedMarks = Math.round(marksSecured);
+
+      const subjPcts = ["Physics", "Chemistry", "Mathematics"].map((sub) => {
+        const st = subjectStats[sub];
+        return Math.round(((st.theory * 0.6 + st.pyq * 0.4) / st.total) * 100);
+      });
+
+      const maxSub = Math.max(...subjPcts);
+      const minSub = Math.min(...subjPcts);
+      const spread = maxSub - minSub;
+      const balanceLabel = spread <= 15 ? "Balanced" : spread <= 30 ? "Moderate" : "Skewed";
+
+      document.getElementById("kpi-completion").textContent = `${completionPct}%`;
+      document.getElementById("kpi-completion-bar").style.width = `${completionPct}%`;
+      document.getElementById("kpi-marks").textContent = roundedMarks;
+      document.getElementById("kpi-pyq-gap").textContent = pyqGap;
+      document.getElementById("kpi-balance").textContent = balanceLabel;
+      document.getElementById("kpi-balance-sub").textContent = `${subjPcts[0]}% / ${subjPcts[1]}% / ${subjPcts[2]}%`;
+
+      const statusPill = document.getElementById("autopilot-status-pill");
+      if (completionPct >= 65) {
+        statusPill.className = "inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm shrink-0";
+        statusPill.innerHTML = `<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span><span>On Track</span>`;
+      } else {
+        statusPill.className = "inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm shrink-0";
+        statusPill.innerHTML = `<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">bolt</span><span>Push Focus</span>`;
+      }
+
+      updateChart(subjectStats);
+    }
+
+    function updateChart(subjectStats) {
+      const colors = getThemeColors();
+      const labels = ["Physics", "Chemistry", "Mathematics"];
+      const theoryData = labels.map((l) => Math.round((subjectStats[l].theory / subjectStats[l].total) * 100));
+      const pyqData = labels.map((l) => Math.round((subjectStats[l].pyq / subjectStats[l].total) * 100));
+
+      const ctx = document.getElementById("readinessChart").getContext("2d");
+
+      if (readinessChart) {
+        readinessChart.data.datasets[0].data = theoryData;
+        readinessChart.data.datasets[1].data = pyqData;
+        readinessChart.options.scales.x.ticks.color = colors.subtext;
+        readinessChart.options.scales.y.ticks.color = colors.subtext;
+        readinessChart.options.scales.y.grid.color = colors.grid;
+        readinessChart.options.plugins.legend.labels.color = colors.text;
+        readinessChart.options.plugins.tooltip.backgroundColor = colors.tooltipBg;
+        readinessChart.options.plugins.tooltip.titleColor = colors.tooltipText;
+        readinessChart.options.plugins.tooltip.bodyColor = colors.tooltipText;
+        readinessChart.update();
+        return;
+      }
+
+      readinessChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: "Theory %",
+              data: theoryData,
+              backgroundColor: colors.theoryColor,
+              borderRadius: 6,
+              barPercentage: 0.65
+            },
+            {
+              label: "PYQ %",
+              data: pyqData,
+              backgroundColor: colors.pyqColor,
+              borderRadius: 6,
+              barPercentage: 0.65
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "top",
+              align: "end",
+              labels: {
+                color: colors.text,
+                boxWidth: 10,
+                usePointStyle: true,
+                pointStyle: "circle",
+                font: { family: "Inter", size: 11, weight: "600" }
+              }
+            },
+            tooltip: {
+              backgroundColor: colors.tooltipBg,
+              titleColor: colors.tooltipText,
+              bodyColor: colors.tooltipText,
+              padding: 10,
+              cornerRadius: 8
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: colors.subtext, font: { family: "Inter", size: 12, weight: "500" } }
+            },
+            y: {
+              min: 0,
+              max: 100,
+              grid: { color: colors.grid },
+              ticks: {
+                stepSize: 25,
+                color: colors.subtext,
+                font: { family: "JetBrains Mono", size: 11 },
+                callback: (v) => `${v}%`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function getStatusBadgeClasses(status) {
+      if (status === "Mastered") return "bg-secondary-container text-on-secondary-container";
+      if (status === "Theory Done") return "bg-primary-fixed text-on-primary-fixed";
+      return "bg-surface-container text-on-surface-variant";
+    }
+
+    function renderChapters() {
+      const container = document.getElementById("chapter-list");
+      let filtered = activeSubject === "All" ? [...chapters] : chapters.filter((c) => c.subject === activeSubject);
+
+      filtered.sort((a, b) => {
+        if (activeSort === "priority") return b.priority - a.priority;
+        if (activeSort === "weightage") return b.weightage - a.weightage;
+        if (activeSort === "roi") return b.roi - a.roi;
+        if (activeSort === "difficulty") return b.difficulty - a.difficulty;
+        return 0;
+      });
+
+      container.innerHTML = filtered
+        .map((c) => {
+          const badgeClass = getStatusBadgeClasses(c.status);
+          return `
+            <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+              <div class="flex items-start justify-between gap-space-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">${c.subject}</span>
+                  <span class="font-label-lg text-label-lg text-on-surface truncate">${c.name}</span>
+                </div>
+                <div class="flex items-center gap-space-xs shrink-0">
+                  <span class="px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-mono-sm text-mono-sm">P${c.priority}</span>
+                  <span class="px-space-sm py-space-xs rounded-full bg-surface-container-low text-on-surface font-mono-sm text-mono-sm">${c.weightage}%</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-space-sm pt-space-xs">
+                <select data-id="${c.id}" class="status-select px-space-sm py-space-xs rounded-lg font-label-sm text-label-sm cursor-pointer focus:outline-none ${badgeClass}">
+                  <option value="Not Started" ${c.status === "Not Started" ? "selected" : ""}>Not Started</option>
+                  <option value="Theory Done" ${c.status === "Theory Done" ? "selected" : ""}>Theory Done</option>
+                  <option value="Mastered" ${c.status === "Mastered" ? "selected" : ""}>Mastered</option>
+                </select>
+                <label class="inline-flex items-center gap-space-xs cursor-pointer select-none">
+                  <input type="checkbox" data-id="${c.id}" class="pyq-checkbox w-4 h-4 accent-primary rounded cursor-pointer" ${c.pyq ? "checked" : ""}>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">PYQ Solved</span>
+                </label>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      container.querySelectorAll(".status-select").forEach((el) => {
+        el.addEventListener("change", (e) => {
+          const id = Number(e.target.dataset.id);
+          const item = chapters.find((c) => c.id === id);
+          if (item) {
+            item.status = e.target.value;
+            e.target.className = `status-select px-space-sm py-space-xs rounded-lg font-label-sm text-label-sm cursor-pointer focus:outline-none ${getStatusBadgeClasses(item.status)}`;
+            computeMetrics();
+          }
+        });
+      });
+
+      container.querySelectorAll(".pyq-checkbox").forEach((el) => {
+        el.addEventListener("change", (e) => {
+          const id = Number(e.target.dataset.id);
+          const item = chapters.find((c) => c.id === id);
+          if (item) {
+            item.pyq = e.target.checked;
+            computeMetrics();
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll(".subject-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeSubject = btn.dataset.subject;
+        document.querySelectorAll(".subject-tab").forEach((b) => {
+          b.className = "subject-tab px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors shrink-0";
+        });
+        btn.className = "subject-tab px-space-md py-space-xs rounded-full font-label-md text-label-md bg-primary text-on-primary transition-colors shrink-0";
+        renderChapters();
+      });
+    });
+
+    document.getElementById("sort-select").addEventListener("change", (e) => {
+      activeSort = e.target.value;
+      renderChapters();
+    });
+
+    const observer = new MutationObserver(() => {
+      computeMetrics();
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+    computeMetrics();
+    renderChapters();
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/80 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-semibold"><div class="flex justify-around items-center h-16 px-space-sm"><a class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="autopilot" href="#"><span class="material-symbols-outlined text-[22px]">auto_awesome</span><span class="font-label-sm text-label-sm">Autopilot</span></a><a class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="lookup" href="#"><span class="material-symbols-outlined text-[22px]">search</span><span class="font-label-sm text-label-sm">Lookup</span></a><a class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="revision-radar" href="#"><span class="material-symbols-outlined text-[22px]">radar</span><span class="font-label-sm text-label-sm">Revision</span></a><a aria-current="page" class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-space-xs transition-colors text-primary font-semibold" data-path="syllabus-tracker" href="#"><span class="material-symbols-outlined text-[22px]">checklist</span><span class="font-label-sm text-label-sm">Syllabus</span></a></div></nav>
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><script>(function(){const btn=document.getElementById('theme-toggle-btn');const icon=document.getElementById('theme-toggle-icon');const label=document.getElementById('theme-toggle-label');function syncThemeUI(){const isDark=document.documentElement.classList.contains('dark');if(icon)icon.textContent=isDark?'light_mode':'dark_mode';if(label)label.textContent=isDark?'Light':'Dark All';}syncThemeUI();if(btn){btn.addEventListener('click',function(){const isDark=document.documentElement.classList.toggle('dark');try{localStorage.setItem('jee_autopilot_theme',isDark?'dark':'light');}catch(e){}syncThemeUI();});}})();</script>
+
+</body></html>
